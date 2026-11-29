@@ -107,6 +107,10 @@ def wrap_text(t,ctx):
             c1=int(g['rc']); c2=int(g['re'] or c1)
             if ok(ctx,c1) and ok(ctx,c2) and c2>=c1: seg=(ctx,c1,0,c2,0)
         if not seg: continue
+        # 「约 95 年 / 约 6 世纪 / 约 300 米」不是约翰福音章号
+        aft=t[m.end():m.end()+6]
+        if seg[2]==0 and re.match(r'\s*(世纪|年代|年(?![代章卷节])|米|公里|千米)', aft):
+            continue
         out.append(t[i:m.start()]); out.append(_span(m.group(0),*seg)); i=m.end(); code=seg[0]; cc=seg[3]
         if g['B'] or g['C'] or g['G'] or g['R'] or g['H']: continue
         # continuation list

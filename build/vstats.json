@@ -1,6 +1,6 @@
 {
-"refs": 948,
-"unique_refs": 512,
+"refs": 947,
+"unique_refs": 511,
 "pages": {
 "index.html": 8,
 "bible.html": 261,
@@ -11,7 +11,7 @@
 "conflict.html": 82,
 "victory.html": 107,
 "doctrine.html": 99,
-"creeds.html": 36,
+"creeds.html": 35,
 "forms.html": 22,
 "videos.html": 7,
 "memory.html": 69,
@@ -21,7 +21,7 @@
 "embedded": 710,
 "missing": [],
 "omitted_in_rcuv": [],
-"chapters_with_headings": 123,
+"chapters_with_headings": 122,
 "books": 41,
 "kb": 104
 }

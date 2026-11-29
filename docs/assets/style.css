@@ -371,12 +371,12 @@ figure.kv{position:relative}.kvtts{position:absolute;left:10px;bottom:8px;border
 
 
 /* ===== v5 经文出处 + 弹出层（和合本修订版） ===== */
-.vr{--rfc:var(--blue);cursor:pointer;color:var(--rfc);font-weight:600;border-bottom:1.5px dotted color-mix(in srgb,var(--rfc) 70%,transparent);border-radius:4px;padding:0 1px;transition:background-color .15s,color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:nowrap}
+.vr{scroll-margin-top:calc(var(--hh) + 16px);--rfc:var(--blue);cursor:pointer;color:var(--rfc);font-weight:600;border-bottom:1.5px dotted color-mix(in srgb,var(--rfc) 70%,transparent);border-radius:4px;padding:0 1px;transition:background-color .15s,color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:nowrap}
 .vr:hover{background:color-mix(in srgb,var(--rfc) 16%,transparent)}
 .vr:focus-visible{outline:2px solid var(--rfc);outline-offset:1px}
 .vr.on{background:color-mix(in srgb,var(--rfc) 26%,transparent);color:var(--fg);border-bottom-style:solid}
 .lg-vr{color:var(--blue);font-weight:600;font-size:14px}
-.vpop{position:fixed;z-index:9500;left:8px;top:80px;width:min(440px,calc(100vw - 16px));max-height:440px;display:flex;flex-direction:column;border-radius:18px;
+.vpop{position:fixed;z-index:10050;left:8px;top:80px;width:min(440px,calc(100vw - 16px));max-height:440px;display:flex;flex-direction:column;border-radius:18px;
   background:color-mix(in srgb,var(--bg2) 96%,transparent);
   border:1px solid color-mix(in srgb,var(--blue) 38%,transparent);box-shadow:0 18px 40px rgba(0,0,0,.36);
   color:var(--fg);opacity:0;transform:translateY(6px) scale(.97);transform-origin:top center;transition:opacity .16s ease-out,transform .2s cubic-bezier(.2,.9,.25,1.15);contain:layout paint}

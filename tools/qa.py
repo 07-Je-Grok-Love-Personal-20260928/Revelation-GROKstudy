@@ -6,7 +6,9 @@ PAGES=[f for f in sorted(os.listdir(D)) if f.endswith(".html")]
 WIDTHS=((360,740),(390,844),(768,1024),(1024,768),(1440,900))
 JS=r"""()=>{const de=document.documentElement,vw=de.clientWidth,res={sw:de.scrollWidth,vw:vw,off:[],clip:[],hdr:[]};
 const scrollers=n=>{for(let p=n.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(/(auto|scroll|hidden)/.test(s.overflowX)&&p!==document.body&&p!==de)return true;if(p.id==='toc'||p.id==='navdrop'||p.classList.contains('lm-view')||p.classList.contains('leaflet-container')||p.classList.contains('schematic')||p.id==='vpop'||p.classList.contains('vpop'))return true}return false};
+const vh=innerHeight;
 document.querySelectorAll('main *').forEach(n=>{const r=n.getBoundingClientRect();if(!r.width||getComputedStyle(n).position==='fixed')return;
+ if(r.bottom<0||r.top>vh)return; // off-screen (content-visibility may cache a stale wider size)
  if((r.right>vw+2||r.left<-2)&&!scrollers(n))res.off.push((n.className||n.tagName)+' '+Math.round(r.left)+'→'+Math.round(r.right));
  const s=getComputedStyle(n);if(['P','LI','TD','B','SPAN','A','H2','H3','H4','SMALL'].includes(n.tagName)&&s.overflowX==='visible'&&n.scrollWidth>n.clientWidth+2&&n.clientWidth>0&&s.display!=='inline'&&!scrollers(n))res.clip.push(n.tagName+'.'+n.className+':'+n.textContent.slice(0,20))});
 const hs=[...document.querySelectorAll('.top > *')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());
@@ -76,34 +78,72 @@ TOC_JS=r"""async () => {
 
 VERSE_JS=r"""async () => {
   const log=[];
+  const html=document.documentElement;
+  html.classList.remove('toc-open');
+  html.style.scrollBehavior='auto';
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const vrs=[...document.querySelectorAll('main .vr[data-r]')];
   log.push('vr:'+vrs.length);
   if(!vrs.length) return log;
+
+  const book=el=>(el.dataset.r||'').split('.')[0];
   const pick=[];
-  pick.push(vrs[0]);
-  const tab=document.querySelector('main table .vr[data-r]');
-  if(tab) pick.push(tab);
-  // near right / bottom edges of first screenful
-  const edge=vrs.find(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth-80||r.bottom>innerHeight-80});
-  if(edge) pick.push(edge);
-  const last=vrs[vrs.length-1]; if(last && !pick.includes(last)) pick.push(last);
-  for(const el of pick.slice(0,5)){
-    el.scrollIntoView({block:'center'});
-    await new Promise(r=>setTimeout(r,40));
-    el.click();
-    await new Promise(r=>setTimeout(r,120));
-    const pop=document.getElementById('vpop');
-    log.push('open:'+(pop && !pop.hidden ? (pop.classList.contains('sheet')?'sheet':'pop') : 'fail'));
-    // toggle close
-    el.click();
-    await new Promise(r=>setTimeout(r,60));
-    log.push('toggle:'+( !document.getElementById('vpop') || document.getElementById('vpop').hidden ? 'closed':'open'));
-    el.click();
-    await new Promise(r=>setTimeout(r,80));
-    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
-    await new Promise(r=>setTimeout(r,40));
-    log.push('esc:'+( !document.getElementById('vpop') || document.getElementById('vpop').hidden ? 'closed':'open'));
+  const add=el=>{if(el && !pick.includes(el)) pick.push(el)};
+  add(vrs[0]);
+  const seen=new Set();
+  for(const el of vrs){const b=book(el); if(!seen.has(b)){seen.add(b); add(el); if(seen.size>=5) break}}
+  add(document.querySelector('main table .vr[data-r]'));
+  add(vrs.find(e=>{const r=e.getBoundingClientRect(); return r.right>innerWidth-80 || r.left<40}) || vrs[Math.min(3,vrs.length-1)]);
+  add(vrs[Math.floor(vrs.length/3)]);
+  add(vrs[Math.floor(vrs.length/2)]);
+  add(vrs[Math.floor(vrs.length*2/3)]);
+  add(vrs[vrs.length-1]);
+  const step=Math.max(1, Math.floor(vrs.length/10));
+  for(let i=0;i<vrs.length && pick.length<10;i+=step) add(vrs[i]);
+
+  async function waitPop(wantOpen, wantText){
+    const t0=performance.now();
+    while(performance.now()-t0<4000){
+      const pop=document.getElementById('vpop');
+      const vis=!!(pop && !pop.hidden && getComputedStyle(pop).display!=='none');
+      const bd=pop && pop.querySelector('.vpbd');
+      const txt=(bd&&bd.textContent||'').trim();
+      const loading=!!(bd&&bd.querySelector('.vpld'));
+      const hasText=txt && !loading;
+      if(wantOpen && vis && (!wantText || hasText)) return pop;
+      if(!wantOpen && (!pop || pop.hidden)) return true;
+      await sleep(25);
+    }
+    return null;
   }
+
+  let pass=0, fail=0;
+  for(const el of pick.slice(0,10)){
+    let d=el.closest('details:not([open])');
+    while(d){ d.open=true; d=d.parentElement && d.parentElement.closest('details:not([open])'); }
+    el.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+    await sleep(40);
+    el.click();
+    const pop=await waitPop(true, true);
+    if(pop){
+      const kind=pop.classList.contains('sheet')?'sheet':'pop';
+      const txt=(pop.querySelector('.vpbd')||{}).textContent||'';
+      log.push('open:'+kind);
+      if(/无法载入|尚未离线/.test(txt)){ log.push('text:missing'); fail++; }
+      else { log.push('text:ok'); pass++; }
+    } else { log.push('open:fail'); fail++; }
+    el.click();
+    const closed=await waitPop(false, false);
+    log.push('toggle:'+(closed?'closed':'open'));
+    if(closed) pass++; else fail++;
+    el.click();
+    const pop2=await waitPop(true, true);
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape', bubbles:true}));
+    const esc=await waitPop(false, false);
+    log.push('esc:'+(esc?'closed':'open'));
+    if(pop2 && esc) pass++; else fail++;
+  }
+  log.push('pass:'+pass, 'fail:'+fail);
   return log;
 }"""
 def launch(p):
@@ -131,12 +171,19 @@ async def main():
                 # after TOC expand, check overflow again at current width
                 assert "启示录" in await pg.title(), f
                 r=await pg.evaluate(JS); r["errs"]=errs[:]; r["clicks"]=clicks; r["toc"]=toc; r["verse"]=verse; errs.clear()
-                ok = r["sw"]<=r["vw"]+2 and not r["off"] and not r["clip"] and not r["hdr"] and not r["errs"]
+                def vfail_item(x):
+                    if x in ('open:fail','toggle:open','esc:open','text:missing'): return True
+                    if x.startswith('fail:'):
+                        try: return int(x.split(':',1)[1])>0
+                        except: return True
+                    return False
+                vfail=any(vfail_item(x) for x in (r.get('verse') or []))
+                ok = r["sw"]<=r["vw"]+2 and not r["off"] and not r["clip"] and not r["hdr"] and not r["errs"] and not vfail
                 # desktop: also check min/max toc widths for overflow
                 if w>=1024 and f in ("history.html","index.html","churches.html"):
                     for tw in (200, 560):
-                        await pg.evaluate(f"document.documentElement.style.setProperty('--tocw','{tw}px');document.documentElement.classList.remove('toc-off')")
-                        await pg.wait_for_timeout(60)
+                        await pg.evaluate(f"document.documentElement.classList.add('toc-drag');document.documentElement.style.setProperty('--tocw','{tw}px');document.documentElement.classList.remove('toc-off')")
+                        await pg.wait_for_timeout(80)
                         r2=await pg.evaluate(JS)
                         r.setdefault("tocw",[]).append({tw:{"sw":r2["sw"],"off":r2["off"][:2],"clip":r2["clip"][:2]}})
                         if r2["off"] or r2["clip"] or r2["sw"]>r2["vw"]+2:
@@ -164,18 +211,19 @@ async def main():
                     await pg.wait_for_timeout(200)
                     await pg.screenshot(path=os.path.join(OUT,"v4-tablet-toc.png"),full_page=False)
                 if w==1440 and f=="bible.html":
-                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-off');}""")
+                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-off');document.documentElement.style.scrollBehavior='auto';}""")
                     el=pg.locator('main .vr[data-r]').first
                     await el.scroll_into_view_if_needed()
                     await el.click()
-                    await pg.wait_for_timeout(300)
+                    await pg.wait_for_function("()=>{const p=document.getElementById('vpop');const bd=p&&p.querySelector('.vpbd');return p&&!p.hidden&&bd&&bd.textContent.trim()&&!bd.querySelector('.vpld')}", timeout=5000)
                     await pg.screenshot(path=os.path.join(OUT,"v5-desktop-verse-popover.png"),full_page=False)
                     await pg.keyboard.press("Escape")
                 if w==390 and f=="bible.html":
+                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-open');document.documentElement.style.scrollBehavior='auto';}""")
                     el=pg.locator('main .vr[data-r]').first
                     await el.scroll_into_view_if_needed()
                     await el.click()
-                    await pg.wait_for_timeout(300)
+                    await pg.wait_for_function("()=>{const p=document.getElementById('vpop');const bd=p&&p.querySelector('.vpbd');return p&&!p.hidden&&bd&&bd.textContent.trim()&&!bd.querySelector('.vpld')}", timeout=5000)
                     await pg.screenshot(path=os.path.join(OUT,"v5-mobile-verse-sheet.png"),full_page=False)
                     await pg.keyboard.press("Escape")
             await ctx.close()
