@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import iconmap as MM
 """官方可嵌入讲解视频（已用 oEmbed / playableInEmbed 核实）+ 自制离线动画讲解。"""
 from html import escape as esc
 
@@ -136,7 +137,7 @@ def ex_cities():
 </div></section>'''
 
 def page_body():
-    b=[]
+    b=[MM.for_videos(), ]
     b.append('<div class="callout key-c"><b>💎 怎么使用本页视频</b><p>点封面才加载播放器，不自动播放。每则都标明来源、时长、语言，并附改革宗对照说明。核实方法、版权来源与哔哩哔哩说明见本页底部「资料与说明」。</p></div>')
     b.append('<h2 id="v0">一、本站自制动画讲解（离线可用）</h2>')
     b.append(ex_parallel()+ex_cities())

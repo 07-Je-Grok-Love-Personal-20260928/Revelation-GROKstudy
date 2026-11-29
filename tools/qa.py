@@ -146,6 +146,43 @@ VERSE_JS=r"""async () => {
   log.push('pass:'+pass, 'fail:'+fail);
   return log;
 }"""
+
+
+MMAP_JS=r"""async () => {
+  const log=[];
+  const html=document.documentElement;
+  html.style.scrollBehavior='auto';
+  const maps=[...document.querySelectorAll('.imap[data-mmap]')];
+  log.push('maps:'+maps.length);
+  if(maps.length===0){ log.push('maps:none'); fail++; }
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  let fail=0, pass=0;
+  for(const root of maps){
+    const id=root.getAttribute('data-mmap')||'?';
+    const tabs=[...root.querySelectorAll('.mmap-tab')];
+    if(tabs.length!==5){ log.push(id+':tabs:'+tabs.length); fail++; }
+    else pass++;
+    for(const tab of tabs){
+      tab.click();
+      await sleep(30);
+      const key=tab.getAttribute('data-pane');
+      const pane=root.querySelector('.mmap-pane[data-pane="'+key+'"]');
+      const vis=pane && !pane.hidden && getComputedStyle(pane).display!=='none';
+      if(vis) pass++; else { log.push(id+':pane:'+key+':fail'); fail++; }
+    }
+    // restore fit
+    const fitTab=root.querySelector('.mmap-tab[data-pane="fit"]');
+    if(fitTab){ fitTab.click(); await sleep(20); }
+    if(innerWidth<=400){
+      const h=root.getBoundingClientRect().height;
+      if(h>720){ log.push(id+':tall:'+Math.round(h)); fail++; }
+      else pass++;
+    }
+  }
+  log.push('mpass:'+pass, 'mfail:'+fail);
+  return log;
+}"""
+
 def launch(p):
     return p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--headless=new","--no-sandbox","--disable-dev-shm-usage"])
 
@@ -167,10 +204,11 @@ async def main():
                 toc=await pg.evaluate(TOC_JS)
                 await pg.wait_for_timeout(80)
                 verse=await pg.evaluate(VERSE_JS)
+                mmap=await pg.evaluate(MMAP_JS)
                 await pg.wait_for_timeout(80)
                 # after TOC expand, check overflow again at current width
                 assert "启示录" in await pg.title(), f
-                r=await pg.evaluate(JS); r["errs"]=errs[:]; r["clicks"]=clicks; r["toc"]=toc; r["verse"]=verse; errs.clear()
+                r=await pg.evaluate(JS); r["errs"]=errs[:]; r["clicks"]=clicks; r["toc"]=toc; r["verse"]=verse; r["mmap"]=mmap; errs.clear()
                 def vfail_item(x):
                     if x in ('open:fail','toggle:open','esc:open','text:missing'): return True
                     if x.startswith('fail:'):
@@ -178,7 +216,14 @@ async def main():
                         except: return True
                     return False
                 vfail=any(vfail_item(x) for x in (r.get('verse') or []))
-                ok = r["sw"]<=r["vw"]+2 and not r["off"] and not r["clip"] and not r["hdr"] and not r["errs"] and not vfail
+                def mfail_item(x):
+                    if ':fail' in x or ':tall:' in x or x=='maps:none': return True
+                    if x.startswith('mfail:'):
+                        try: return int(x.split(':',1)[1])>0
+                        except: return True
+                    return False
+                mfail=any(mfail_item(x) for x in (r.get('mmap') or []))
+                ok = r["sw"]<=r["vw"]+2 and not r["off"] and not r["clip"] and not r["hdr"] and not r["errs"] and not vfail and not mfail
                 # desktop: also check min/max toc widths for overflow
                 if w>=1024 and f in ("history.html","index.html","churches.html"):
                     for tw in (200, 560):
@@ -189,7 +234,7 @@ async def main():
                         if r2["off"] or r2["clip"] or r2["sw"]>r2["vw"]+2:
                             ok=False; r["off"]+=r2["off"]; r["clip"]+=r2["clip"]
                 bad += (not ok); rep[f"{w}/{f}"]=r
-                print(("OK " if ok else "BAD"),w,f,"sw",r["sw"],"vw",r["vw"],r["off"][:2],r["clip"][:2],r["hdr"],r["errs"][:2],"toc",toc[:3] if toc else None)
+                print(("OK " if ok else "BAD"),w,f,"sw",r["sw"],"vw",r["vw"],r["off"][:2],r["clip"][:2],r["hdr"],r["errs"][:2],"toc",toc[:3] if toc else None,"mmap",(r.get("mmap") or [None])[:2], "verse_fail" if vfail else "verse_ok", "mmap_fail" if mfail else "mmap_ok")
                 if w in (390,768,1440):
                     await pg.screenshot(path=os.path.join(OUT,f"{w}-{f[:-5]}.png"),full_page=False)
                 # featured shots
@@ -226,6 +271,24 @@ async def main():
                     await pg.wait_for_function("()=>{const p=document.getElementById('vpop');const bd=p&&p.querySelector('.vpbd');return p&&!p.hidden&&bd&&bd.textContent.trim()&&!bd.querySelector('.vpld')}", timeout=5000)
                     await pg.screenshot(path=os.path.join(OUT,"v5-mobile-verse-sheet.png"),full_page=False)
                     await pg.keyboard.press("Escape")
+                if w==390 and f=="forms.html":
+                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-open');document.documentElement.style.scrollBehavior='auto';}""")
+                    loc=pg.locator('.imap[data-mmap="hc"]')
+                    await loc.scroll_into_view_if_needed()
+                    await pg.wait_for_timeout(200)
+                    await loc.screenshot(path=os.path.join(OUT,"v6-mobile-mmap-hc.png"))
+                if w==390 and f=="churches.html":
+                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-open');document.documentElement.style.scrollBehavior='auto';}""")
+                    loc=pg.locator('.imap[data-mmap="ch7"]')
+                    await loc.scroll_into_view_if_needed()
+                    await pg.wait_for_timeout(200)
+                    await loc.screenshot(path=os.path.join(OUT,"v6-mobile-mmap-churches.png"))
+                if w==390 and f=="index.html":
+                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-open');document.documentElement.style.scrollBehavior='auto';}""")
+                    loc=pg.locator('.imap[data-mmap="ch22"]')
+                    await loc.scroll_into_view_if_needed()
+                    await pg.wait_for_timeout(200)
+                    await loc.screenshot(path=os.path.join(OUT,"v6-mobile-mmap-ch22.png"))
             await ctx.close()
         await b.close()
     srv.terminate(); json.dump(rep,open(os.path.join(OUT,"qa.json"),"w"),ensure_ascii=False,indent=1); print("BAD PAGES",bad)

@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import iconmap as MM
 import json, re
 from common import md, esc, vtext, VER, DATE, CREEDS
 from chap import SECS, ALLC, SEC_OF
@@ -13,7 +14,7 @@ def data():
     return D
 def memory():
     D=data()
-    b=['<h2 id="m1">一、全书骨架口诀</h2><div class="mnem glass reveal"><p class="big">一灯 · 二印 · 三号 · 四龙，<br>五碗 · 六城 · 七新天。</p><p class="note">七段平行：①灯台（1–3）②七印（4–7）③七号（8–11）④龙与兽（12–14）⑤七碗（15–16）⑥巴比伦倾倒（17–19）⑦千年与新天新地（20–22）。</p></div>']
+    b=[MM.for_memory(), '<h2 id="m1">一、全书骨架口诀</h2><div class="mnem glass reveal"><p class="big">一灯 · 二印 · 三号 · 四龙，<br>五碗 · 六城 · 七新天。</p><p class="note">七段平行：①灯台（1–3）②七印（4–7）③七号（8–11）④龙与兽（12–14）⑤七碗（15–16）⑥巴比伦倾倒（17–19）⑦千年与新天新地（20–22）。</p></div>']
     b.append('<div class="mnem glass reveal"><p class="big">以 · 士 · 别 · 推 · 撒 · 非 · 老</p><p class="note">七教会按邮路顺序（启1:11）：<b class="key">以</b>弗所 → <b class="key">士</b>每拿 → <b class="key">别</b>迦摩 → <b class="key">推</b>雅推喇 → <b class="key">撒</b>狄 → <b class="key">非</b>拉铁非 → <b class="key">老</b>底嘉。谐音：「<b class="key">以士别推，撒非老</b>」——「一士别推，撒（手）非老」。两个没有责备：<b class="key">士</b>每拿与<b class="key">非</b>拉铁非（「士非无责」）；一个没有称赞：<b class="key">老</b>底嘉。</p></div>')
     b.append('<div class="mnem glass reveal"><p class="big">印 ¼ · 号 ⅓ · 碗 全</p><p class="note">审判层层加强：印揭开灾难的起头，号是部分的警告，碗是最后的忿怒。号与碗都照<b class="key">出埃及十灾</b>：地 · 海 · 河 · 日 · 黑暗 · 幼发拉底 · 空中。</p></div>')
     b.append('<div class="mnem glass reveal"><p class="big">龙 → 海兽 → 地兽 → 巴比伦</p><p class="note">出场次序 12 → 13 → 13 → 17；被灭次序<b class="key">相反</b>：巴比伦（18）→ 兽与假先知（19）→ 龙（20）。</p></div>')
@@ -35,7 +36,7 @@ def sources(stats):
        ("改革宗参考（延伸阅读，未直接引用原文）",[("ccreformed.org","https://www.ccreformed.org/"),("reformedbeginner.net","https://reformedbeginner.net/"),("加拿大改革宗教会 CanRC","https://canrc.org/"),("北美联合改革宗教会 URCNA","https://www.urcna.org/"),("传承改革宗教会 HRC","https://heritagereformed.com/"),("基督教改革宗教会 PRCA","https://prca.org/"),("正统长老会 OPC","https://opc.org/"),("Mid-America Reformed Seminary","https://www.midamerica.edu/"),("Canadian Reformed Theological Seminary","https://crts.ca/"),("Puritan Reformed Theological Seminary","https://prts.edu/")]),
        ("解经著作（观点来源，未引原文）",[("William Hendriksen,《得胜有余》More Than Conquerors（1939）：七段渐进平行",""),("G. K. Beale, The Book of Revelation (NIGTC, 1999)：旧约暗引与折衷理想派",""),("Simon Kistemaker, Revelation (NTC, 2001)",""),("Anthony Hoekema,《圣经与未来》The Bible and the Future（1979）：无千禧年",""),("Cornelis Venema, The Promise of the Future（2000）",""),("Dennis Johnson,《羔羊的胜利》Triumph of the Lamb（2001）","")]),
        ("威斯敏斯特标准（比较用）",[("RTF-USA 简体中文译本（贾少彬 译），本站引文取自其数据","https://rtf-usa.org/")])]
-    b=['<h2 id="s1">🔖 来源</h2>']
+    b=[MM.for_sources(), '<h2 id="s1">🔖 来源</h2>']
     for k,(t,L) in enumerate(S): b.append(f'<h3 id="s1-{k}">{t}</h3><ul class="src">'+"".join((f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' if u else f'<li>{n}</li>') for n,u in L)+'</ul>')
     b.append('<h2 id="s2">✅ 校验结果（构建时自动生成）</h2>'+tbl(["项目","结果"],[(f'<b>{k}</b>',str(v)) for k,v in stats]))
     b.append('<p class="note">说明、局限与经文译本信息已移至本页最底部「资料与说明」。</p>')
@@ -45,6 +46,7 @@ def sources(stats):
         ("v3.0.0","2026-11-14（台北时间）","新增视频页：圣经工程官方简体上/下集、Ligonier 官方四则（均 oEmbed 核实）；点击后才加载 youtube-nocookie；自制离线动画讲解渐进平行与两座城。"),
         ("v4.0.0","2026-11-14（台北时间）","全书三级可折叠目录（一、二、 / 1.1 / 1.1.1），横向可拖曳调宽并记忆宽度；滚动侦测改 IntersectionObserver；内容可见性与 View Transitions / 预加载。新增罗马七丘近景与行业公会情景图，底图增补 Esri 国家地理与 CyclOSM。"),
         ("v5.0.0","2026-11-29（台北时间）","经文出处全部可点按，弹出和合本修订版（RCUV 2010）离线经文；资料说明移至各页底部。新增旧约暗引索引、七福与颂歌可视化、讲道应用十则、真假敬拜与新耶路撒冷示意图。"),
-        (VER,f"{DATE}（台北时间）","经文弹出稳定性：打开即显示骨架再填入经文；首屏卷册空闲预取；平滑滚动途中不再误关浮层。目录/滚动节流测量确认无实质 TBT 回退。"),
+        ("v5.0.1","2026-11-29（台北时间）","经文弹出稳定性：打开即显示骨架再填入经文；首屏卷册空闲预取；平滑滚动途中不再误关浮层。"),
+        (VER,f"{DATE} 19:02（台北时间）","各页增加可切换五种看法的图标记忆地图（一屏图块 / 完整标题 / 结构分组 / 圣约脉络 / 关键词谱）；一屏图块短标题完整不截断，尽量一屏看完。图块入场与看法切换动画，尊重减少动态。"),
     ]))
     return "".join(b)

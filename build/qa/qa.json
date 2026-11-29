@@ -19,7 +19,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:261",
+   "vr:281",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -62,6 +62,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:14",
+   "mfail:0"
   ]
  },
  "360/churches.html": {
@@ -97,7 +102,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:60",
+   "vr:67",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -140,6 +145,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "360/conflict.html": {
@@ -179,7 +189,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:82",
+   "vr:92",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -222,6 +232,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "360/creeds.html": {
@@ -249,7 +264,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:35",
+   "vr:49",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -292,6 +307,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "360/doctrine.html": {
@@ -313,7 +333,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:99",
+   "vr:109",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -356,6 +376,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "360/forms.html": {
@@ -382,7 +407,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:22",
+   "vr:123",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -425,6 +450,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:4",
+   "mpass:28",
+   "mfail:0"
   ]
  },
  "360/history.html": {
@@ -458,7 +488,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:34",
+   "vr:46",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -501,6 +531,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "360/index.html": {
@@ -522,7 +557,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:8",
+   "vr:52",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -555,8 +590,21 @@
    "text:ok",
    "toggle:closed",
    "esc:closed",
-   "pass:24",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:14",
+   "mfail:0"
   ]
  },
  "360/memory.html": {
@@ -607,7 +655,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:69",
+   "vr:99",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -650,6 +698,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "360/seals.html": {
@@ -696,7 +749,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:112",
+   "vr:133",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -739,6 +792,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "360/sources.html": {
@@ -760,7 +818,22 @@
    "drawer"
   ],
   "verse": [
-   "vr:0"
+   "vr:2",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:6",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "360/structure.html": {
@@ -786,7 +859,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:51",
+   "vr:105",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -829,6 +902,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:5",
+   "mpass:35",
+   "mfail:0"
   ]
  },
  "360/victory.html": {
@@ -875,7 +953,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:107",
+   "vr:118",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -918,6 +996,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "360/videos.html": {
@@ -945,60 +1028,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:7",
-   "open:sheet",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:sheet",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:sheet",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:sheet",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:sheet",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:sheet",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:sheet",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "pass:21",
-   "fail:0"
-  ]
- },
- "390/bible.html": {
-  "sw": 390,
-  "vw": 390,
-  "off": [],
-  "clip": [],
-  "hdr": [],
-  "errs": [],
-  "clicks": [
-   "details",
-   "btns:14"
-  ],
-  "toc": [
-   "nodes:190",
-   "l1:14",
-   "l2:77",
-   "l3:99",
-   "twirls:47",
-   "drawer"
-  ],
-  "verse": [
-   "vr:261",
+   "vr:15",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1041,6 +1071,81 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
+  ]
+ },
+ "390/bible.html": {
+  "sw": 390,
+  "vw": 390,
+  "off": [],
+  "clip": [],
+  "hdr": [],
+  "errs": [],
+  "clicks": [
+   "details",
+   "btns:14"
+  ],
+  "toc": [
+   "nodes:190",
+   "l1:14",
+   "l2:77",
+   "l3:99",
+   "twirls:47",
+   "drawer"
+  ],
+  "verse": [
+   "vr:281",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:14",
+   "mfail:0"
   ]
  },
  "390/churches.html": {
@@ -1076,7 +1181,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:60",
+   "vr:67",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1119,6 +1224,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "390/conflict.html": {
@@ -1158,7 +1268,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:82",
+   "vr:92",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1201,6 +1311,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "390/creeds.html": {
@@ -1228,7 +1343,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:35",
+   "vr:49",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1271,6 +1386,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "390/doctrine.html": {
@@ -1292,7 +1412,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:99",
+   "vr:109",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1335,6 +1455,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "390/forms.html": {
@@ -1361,7 +1486,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:22",
+   "vr:123",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1404,6 +1529,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:4",
+   "mpass:28",
+   "mfail:0"
   ]
  },
  "390/history.html": {
@@ -1437,7 +1567,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:34",
+   "vr:46",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1480,6 +1610,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "390/index.html": {
@@ -1501,7 +1636,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:8",
+   "vr:52",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1534,8 +1669,21 @@
    "text:ok",
    "toggle:closed",
    "esc:closed",
-   "pass:24",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:14",
+   "mfail:0"
   ]
  },
  "390/memory.html": {
@@ -1586,7 +1734,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:69",
+   "vr:99",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1629,6 +1777,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "390/seals.html": {
@@ -1675,7 +1828,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:112",
+   "vr:133",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1718,6 +1871,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "390/sources.html": {
@@ -1739,7 +1897,22 @@
    "drawer"
   ],
   "verse": [
-   "vr:0"
+   "vr:2",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:6",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "390/structure.html": {
@@ -1765,7 +1938,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:51",
+   "vr:105",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1808,6 +1981,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:5",
+   "mpass:35",
+   "mfail:0"
   ]
  },
  "390/victory.html": {
@@ -1854,7 +2032,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:107",
+   "vr:118",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1897,6 +2075,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "390/videos.html": {
@@ -1924,7 +2107,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:7",
+   "vr:15",
    "open:sheet",
    "text:ok",
    "toggle:closed",
@@ -1953,8 +2136,25 @@
    "text:ok",
    "toggle:closed",
    "esc:closed",
-   "pass:21",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:sheet",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:7",
+   "mfail:0"
   ]
  },
  "768/bible.html": {
@@ -1977,7 +2177,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:261",
+   "vr:281",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -2020,6 +2220,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:12",
+   "mfail:0"
   ]
  },
  "768/churches.html": {
@@ -2055,7 +2260,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:60",
+   "vr:67",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -2098,6 +2303,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "768/conflict.html": {
@@ -2137,7 +2347,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:82",
+   "vr:92",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -2180,6 +2390,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "768/creeds.html": {
@@ -2207,7 +2422,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:35",
+   "vr:49",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -2250,6 +2465,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "768/doctrine.html": {
@@ -2261,6 +2481,328 @@
   "errs": [],
   "clicks": [
    "details"
+  ],
+  "toc": [
+   "nodes:190",
+   "l1:14",
+   "l2:77",
+   "l3:99",
+   "twirls:47",
+   "drawer"
+  ],
+  "verse": [
+   "vr:109",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
+  ]
+ },
+ "768/forms.html": {
+  "sw": 768,
+  "vw": 768,
+  "off": [],
+  "clip": [],
+  "hdr": [],
+  "errs": [],
+  "clicks": [
+   "details",
+   "details",
+   "details",
+   "details",
+   "btns:5",
+   "btns:5"
+  ],
+  "toc": [
+   "nodes:190",
+   "l1:14",
+   "l2:77",
+   "l3:99",
+   "twirls:47",
+   "drawer"
+  ],
+  "verse": [
+   "vr:123",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:4",
+   "mpass:24",
+   "mfail:0"
+  ]
+ },
+ "768/history.html": {
+  "sw": 768,
+  "vw": 768,
+  "off": [],
+  "clip": [],
+  "hdr": [],
+  "errs": [],
+  "clicks": [
+   "details",
+   "btns:4",
+   "vid",
+   "src:14",
+   "src:14",
+   "src:14",
+   "src:14",
+   "src:14",
+   "src:14",
+   "src:14",
+   "src:14",
+   "src:14",
+   "src:14"
+  ],
+  "toc": [
+   "nodes:190",
+   "l1:14",
+   "l2:77",
+   "l3:99",
+   "twirls:47",
+   "drawer"
+  ],
+  "verse": [
+   "vr:46",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
+  ]
+ },
+ "768/index.html": {
+  "sw": 768,
+  "vw": 768,
+  "off": [],
+  "clip": [],
+  "hdr": [],
+  "errs": [],
+  "clicks": [
+   "details"
+  ],
+  "toc": [
+   "nodes:190",
+   "l1:14",
+   "l2:77",
+   "l3:99",
+   "twirls:47",
+   "drawer"
+  ],
+  "verse": [
+   "vr:52",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:12",
+   "mfail:0"
+  ]
+ },
+ "768/memory.html": {
+  "sw": 768,
+  "vw": 768,
+  "off": [],
+  "clip": [],
+  "hdr": [],
+  "errs": [],
+  "clicks": [
+   "details",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip",
+   "flip"
   ],
   "toc": [
    "nodes:190",
@@ -2314,300 +2856,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
-  ]
- },
- "768/forms.html": {
-  "sw": 768,
-  "vw": 768,
-  "off": [],
-  "clip": [],
-  "hdr": [],
-  "errs": [],
-  "clicks": [
-   "details",
-   "details",
-   "details",
-   "details",
-   "btns:5",
-   "btns:5"
   ],
-  "toc": [
-   "nodes:190",
-   "l1:14",
-   "l2:77",
-   "l3:99",
-   "twirls:47",
-   "drawer"
-  ],
-  "verse": [
-   "vr:22",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "pass:30",
-   "fail:0"
-  ]
- },
- "768/history.html": {
-  "sw": 768,
-  "vw": 768,
-  "off": [],
-  "clip": [],
-  "hdr": [],
-  "errs": [],
-  "clicks": [
-   "details",
-   "btns:4",
-   "vid",
-   "src:14",
-   "src:14",
-   "src:14",
-   "src:14",
-   "src:14",
-   "src:14",
-   "src:14",
-   "src:14",
-   "src:14",
-   "src:14"
-  ],
-  "toc": [
-   "nodes:190",
-   "l1:14",
-   "l2:77",
-   "l3:99",
-   "twirls:47",
-   "drawer"
-  ],
-  "verse": [
-   "vr:34",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "pass:30",
-   "fail:0"
-  ]
- },
- "768/index.html": {
-  "sw": 768,
-  "vw": 768,
-  "off": [],
-  "clip": [],
-  "hdr": [],
-  "errs": [],
-  "clicks": [
-   "details"
-  ],
-  "toc": [
-   "nodes:190",
-   "l1:14",
-   "l2:77",
-   "l3:99",
-   "twirls:47",
-   "drawer"
-  ],
-  "verse": [
-   "vr:8",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "pass:24",
-   "fail:0"
-  ]
- },
- "768/memory.html": {
-  "sw": 768,
-  "vw": 768,
-  "off": [],
-  "clip": [],
-  "hdr": [],
-  "errs": [],
-  "clicks": [
-   "details",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip",
-   "flip"
-  ],
-  "toc": [
-   "nodes:190",
-   "l1:14",
-   "l2:77",
-   "l3:99",
-   "twirls:47",
-   "drawer"
-  ],
-  "verse": [
-   "vr:69",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "pass:30",
-   "fail:0"
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "768/seals.html": {
@@ -2654,7 +2907,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:112",
+   "vr:133",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -2697,6 +2950,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "768/sources.html": {
@@ -2718,7 +2976,22 @@
    "drawer"
   ],
   "verse": [
-   "vr:0"
+   "vr:2",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:6",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "768/structure.html": {
@@ -2744,7 +3017,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:51",
+   "vr:105",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -2787,6 +3060,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:5",
+   "mpass:30",
+   "mfail:0"
   ]
  },
  "768/victory.html": {
@@ -2833,7 +3111,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:107",
+   "vr:118",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -2876,6 +3154,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "768/videos.html": {
@@ -2903,60 +3186,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:7",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "pass:21",
-   "fail:0"
-  ]
- },
- "1024/bible.html": {
-  "sw": 1024,
-  "vw": 1024,
-  "off": [],
-  "clip": [],
-  "hdr": [],
-  "errs": [],
-  "clicks": [
-   "details",
-   "btns:14"
-  ],
-  "toc": [
-   "nodes:190",
-   "l1:14",
-   "l2:77",
-   "l3:99",
-   "twirls:47",
-   "drawer"
-  ],
-  "verse": [
-   "vr:261",
+   "vr:15",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -2999,6 +3229,81 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
+  ]
+ },
+ "1024/bible.html": {
+  "sw": 1024,
+  "vw": 1024,
+  "off": [],
+  "clip": [],
+  "hdr": [],
+  "errs": [],
+  "clicks": [
+   "details",
+   "btns:14"
+  ],
+  "toc": [
+   "nodes:190",
+   "l1:14",
+   "l2:77",
+   "l3:99",
+   "twirls:47",
+   "drawer"
+  ],
+  "verse": [
+   "vr:281",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:12",
+   "mfail:0"
   ]
  },
  "1024/churches.html": {
@@ -3034,7 +3339,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:60",
+   "vr:67",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3077,6 +3382,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ],
   "tocw": [
    {
@@ -3132,7 +3442,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:82",
+   "vr:92",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3175,6 +3485,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1024/creeds.html": {
@@ -3202,7 +3517,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:35",
+   "vr:49",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3245,6 +3560,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1024/doctrine.html": {
@@ -3266,7 +3586,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:99",
+   "vr:109",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3309,6 +3629,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1024/forms.html": {
@@ -3335,7 +3660,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:22",
+   "vr:123",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3378,6 +3703,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:4",
+   "mpass:24",
+   "mfail:0"
   ]
  },
  "1024/history.html": {
@@ -3411,7 +3741,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:34",
+   "vr:46",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3454,6 +3784,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ],
   "tocw": [
    {
@@ -3491,7 +3826,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:8",
+   "vr:52",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3524,8 +3859,21 @@
    "text:ok",
    "toggle:closed",
    "esc:closed",
-   "pass:24",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:12",
+   "mfail:0"
   ],
   "tocw": [
    {
@@ -3592,7 +3940,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:69",
+   "vr:99",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3635,6 +3983,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1024/seals.html": {
@@ -3681,7 +4034,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:112",
+   "vr:133",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3724,6 +4077,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1024/sources.html": {
@@ -3745,7 +4103,22 @@
    "drawer"
   ],
   "verse": [
-   "vr:0"
+   "vr:2",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:6",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1024/structure.html": {
@@ -3771,7 +4144,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:51",
+   "vr:105",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3814,6 +4187,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:5",
+   "mpass:30",
+   "mfail:0"
   ]
  },
  "1024/victory.html": {
@@ -3860,7 +4238,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:107",
+   "vr:118",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -3903,6 +4281,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1024/videos.html": {
@@ -3930,59 +4313,7 @@
    "drawer"
   ],
   "verse": [
-   "vr:7",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "open:pop",
-   "text:ok",
-   "toggle:closed",
-   "esc:closed",
-   "pass:21",
-   "fail:0"
-  ]
- },
- "1440/bible.html": {
-  "sw": 1440,
-  "vw": 1440,
-  "off": [],
-  "clip": [],
-  "hdr": [],
-  "errs": [],
-  "clicks": [
-   "details",
-   "btns:14"
-  ],
-  "toc": [
-   "nodes:190",
-   "l1:14",
-   "l2:77",
-   "l3:99",
-   "twirls:47"
-  ],
-  "verse": [
-   "vr:261",
+   "vr:15",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4025,6 +4356,80 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
+  ]
+ },
+ "1440/bible.html": {
+  "sw": 1440,
+  "vw": 1440,
+  "off": [],
+  "clip": [],
+  "hdr": [],
+  "errs": [],
+  "clicks": [
+   "details",
+   "btns:14"
+  ],
+  "toc": [
+   "nodes:190",
+   "l1:14",
+   "l2:77",
+   "l3:99",
+   "twirls:47"
+  ],
+  "verse": [
+   "vr:281",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:12",
+   "mfail:0"
   ]
  },
  "1440/churches.html": {
@@ -4059,7 +4464,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:60",
+   "vr:67",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4102,6 +4507,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ],
   "tocw": [
    {
@@ -4156,7 +4566,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:82",
+   "vr:92",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4199,6 +4609,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1440/creeds.html": {
@@ -4225,7 +4640,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:35",
+   "vr:49",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4268,6 +4683,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1440/doctrine.html": {
@@ -4288,7 +4708,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:99",
+   "vr:109",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4331,6 +4751,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1440/forms.html": {
@@ -4356,7 +4781,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:22",
+   "vr:123",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4399,6 +4824,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:4",
+   "mpass:24",
+   "mfail:0"
   ]
  },
  "1440/history.html": {
@@ -4431,7 +4861,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:34",
+   "vr:46",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4474,6 +4904,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ],
   "tocw": [
    {
@@ -4510,7 +4945,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:8",
+   "vr:52",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4543,8 +4978,21 @@
    "text:ok",
    "toggle:closed",
    "esc:closed",
-   "pass:24",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:2",
+   "mpass:12",
+   "mfail:0"
   ],
   "tocw": [
    {
@@ -4610,7 +5058,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:69",
+   "vr:99",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4653,6 +5101,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1440/seals.html": {
@@ -4698,7 +5151,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:112",
+   "vr:133",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4741,6 +5194,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1440/sources.html": {
@@ -4761,7 +5219,22 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:0"
+   "vr:2",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:6",
+   "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1440/structure.html": {
@@ -4786,7 +5259,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:51",
+   "vr:105",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4829,6 +5302,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:5",
+   "mpass:30",
+   "mfail:0"
   ]
  },
  "1440/victory.html": {
@@ -4874,7 +5352,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:107",
+   "vr:118",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4917,6 +5395,11 @@
    "esc:closed",
    "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  },
  "1440/videos.html": {
@@ -4943,7 +5426,7 @@
    "twirls:47"
   ],
   "verse": [
-   "vr:7",
+   "vr:15",
    "open:pop",
    "text:ok",
    "toggle:closed",
@@ -4972,8 +5455,25 @@
    "text:ok",
    "toggle:closed",
    "esc:closed",
-   "pass:21",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "open:pop",
+   "text:ok",
+   "toggle:closed",
+   "esc:closed",
+   "pass:30",
    "fail:0"
+  ],
+  "mmap": [
+   "maps:1",
+   "mpass:6",
+   "mfail:0"
   ]
  }
 }

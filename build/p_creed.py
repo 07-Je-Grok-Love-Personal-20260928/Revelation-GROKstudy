@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import iconmap as MM
 import re
 from common import md, esc, cq, CREEDS, QUOTES
 def lines(k):
@@ -20,7 +21,7 @@ def recite(k, title, ic, cls):
             f'<div class="rmodes" role="group" aria-label="背诵模式"><button class="on" data-m="read">📖 阅读</button><button data-m="hint">🔤 首字提示</button><button data-m="hide">🙈 遮盖（点按显示）</button><button data-m="big">🔠 大字</button><button class="tts" data-m="tts">🔊 朗读</button></div>'
             f'<div class="rbody">{body}</div><details class="intro"><summary>CCI 导言（逐字）</summary><p>{esc(c["intro_text"][0])}</p></details></article>')
 def build():
-    b=[]
+    b=[MM.for_creeds(), ]
     b.append('<h2 id="c0">一、三大普世信经：干净背诵版</h2><p class="note">可切换「首字提示」「遮盖」模式自测。逐字来源与分行原则见本页底部「资料与说明」。</p>')
     b.append(recite('apostles','使徒信经','🕊️','ap')+recite('nicene','尼西亚信经','🔥','ni')+recite('athanasian','亚他那修信经','🛡️','at'))
     b.append('<h2 id="c1">二、为什么接受三大信经</h2>'+cq(("bc",9,"从使徒时代直到今天，三位一体的教义一直为真教会所持守，它有效地抵制了犹太教、伊斯兰教对教会的影响，以及被早期教会的教父们定为异端的假基督徒与异端分子，如马吉安、摩尼、帕克西亚、撒伯流、萨摩斯岛的保罗及亚流等人对教会的侵蚀。因此，在这一教义上，我们甘愿接受《使徒信经》、《尼西亚信经》和《亚他拿修信经》，以及其他与它们不相悖，且受到教父们一致认可的信经。")))

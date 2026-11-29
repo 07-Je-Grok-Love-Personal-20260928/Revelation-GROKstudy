@@ -1,4 +1,4 @@
-/* 启示录深读 GROKstudy v5.0.1 */
+/* 启示录深读 GROKstudy v6.0.0 */
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};

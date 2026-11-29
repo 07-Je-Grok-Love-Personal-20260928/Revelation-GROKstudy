@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, re
 from modules import preach_apps
+import iconmap as MM
 from common import md, esc, cq, cx, wq, verse_card, vtext, VER, DATE, CREEDS, HCQ, QUOTES, strip
 from chap import SECS, ALLC, SEC_OF
 from pg1 import tbl, flow
@@ -20,7 +21,7 @@ T=[("d1","👑","神的主权与护理","第4章是全书的中心：在罗马�
    ("d9","🔥","地狱与永刑","火湖、第二次的死（20:14；21:8）：圣经对永刑的严肃教导。神的公义在审判中被赞美（16:5-7；19:1-2）。","启14:9-11；16:5-7；19:1-3；20:10-15；21:8",[("dort",3,7,"至于那些没有得此恩典的人，我们应该像使徒约翰一样，赞美神所行的审判严厉而又公义，决不应该好奇地窥探隐秘之事。")],('wcf',33,2)),
    ("d10","🙏","敬拜与祷告：愿你的国降临","全书充满敬拜；圣徒的祷告像香（5:8；8:3-4），神用审判回应「伸冤」的祷告（6:10 → 8:5）。全书以「主耶稣啊，我愿你来」（22:20）结束——这就是主祷文第二个祈求。","启5:8；8:3-5；19:10；22:8-9,17,20",[("hc",123),("hc",117,"第一，我们必须为神所吩咐我们祈求的一切事，真心地呼求那位在圣经中启示自己的独一真神。")],('wcf',33,3))]
 def doctrine():
-    b=['<div class="dmap glass reveal"><div class="dm-c">🌅 启示录教义<br><small>十大主题</small></div><div class="dm-r">'+"".join(f'<a href="#{i}" class="dm-n" style="--i:{k}">{ic} {t}</a>' for k,(i,ic,t,*_) in enumerate(T))+'</div></div>']
+    b=[MM.for_doctrine(), '<div class="dmap glass reveal"><div class="dm-c">🌅 启示录教义<br><small>十大主题</small></div><div class="dm-r">'+"".join(f'<a href="#{i}" class="dm-n" style="--i:{k}">{ic} {t}</a>' for k,(i,ic,t,*_) in enumerate(T))+'</div></div>']
     for i,ic,t,s,refs,qs,w in T:
         b.append(f'<h2 id="{i}">{ic} {t}</h2><div class="card glass" data-bk="REV"><p>{md(s)}</p><p class="refs">📖 主要经文：{esc(refs)}</p></div>')
         b.append('<div class="confs">'+"".join(cq(q) for q in qs)+(wq(w[0],*w[1:]) if w and w[0]=='wcf' else (wq(w[0],w[1]) if w else ""))+'</div>')
@@ -30,7 +31,7 @@ def doctrine():
     return "".join(b)
 # ───────────── 三项联合信条
 def forms():
-    b=['<div class="intro2 glass reveal"><p>'+md("欧陆改革宗教会以**三项联合信条**（Three Forms of Unity）作为共同认信：**比利时信条**（1561）、**海德堡要理问答**（1563）、**多特信经**（1618–19）。下面先读 CCI 的原文导言（逐字），再做深度对比，并说明为什么需要三份，以及它们怎样读启示录。")+'</p></div>']
+    b=[MM.for_forms(), '<div class="intro2 glass reveal"><p>'+md("欧陆改革宗教会以**三项联合信条**（Three Forms of Unity）作为共同认信：**比利时信条**（1561）、**海德堡要理问答**（1563）、**多特信经**（1618–19）。下面先读 CCI 的原文导言（逐字），再做深度对比，并说明为什么需要三份，以及它们怎样读启示录。")+'</p></div>']
     b.append('<h2 id="f1">一、三份文件的身份证</h2><div class="forms3">'+"".join(f'<div class="f3 glass reveal" style="--gc:{c}"><span class="fi">{i}</span><b>{n}</b><small>{y}</small><ul>'+"".join(f'<li>{md(x)}</li>' for x in L)+'</ul></div>' for i,n,y,c,L in [
         ("📗","比利时信条","1561 · 德布利（Guido de Brès）","#3fd39a",["**37 条**，信条体（「我们相信……」）","处境：西班牙腓利二世的逼迫；向政府表明改革宗是守法公民","内容：神、圣经、三一、创造、罪、基督、称义、教会、圣礼、政府、末世","**结尾 = 第37条最后审判**，引启20:12；21:4；22:20"]),
         ("📘","海德堡要理问答","1563 · 乌尔西努、俄利维亚努","#4fb3ff",["**129 问**，分 **52 主日**（一年讲完）","处境：选帝侯腓德烈三世要教导年轻人、统一信仰","结构：**罪 — 救 — 恩**（愁苦、拯救、感恩）","语气：个人、安慰（「我唯一的安慰」）"]),

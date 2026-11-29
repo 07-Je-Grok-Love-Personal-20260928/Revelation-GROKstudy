@@ -2,7 +2,7 @@
 import json, re, html as H
 from bible import verses
 CCI = "/workspace/cci"
-VER = "v5.0.1"; DATE = "2026-11-29"; ASSET_V = "20261129v501"
+VER = "v6.0.0"; DATE = "2026-11-29"; ASSET_V = "20261129v6"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -205,6 +205,7 @@ COMMON_SRC = [
   "弹出经文与钥节卡为「和合本修订版」（RCUV 2010，简体），取自信望爱站 <a href=\"https://bible.fhl.net/\" target=\"_blank\" rel=\"noopener\">bible.fhl.net</a> JSON API（version=rcuv, gb=1），本站按实际引用离线打包，断网可查阅。在线阅读链至 bible.com 和合本修订版（RCUVSS）。若某节在修订版中并入上下文或仅见于部分古卷，弹出层会标明，绝不悄悄换成其他译本。",
   "示意地图底图使用 Natural Earth 公有领域数据；实时地图可切换 OpenStreetMap、Esri、OpenTopo、Wikimedia、CARTO、高德、CyclOSM 等源，失败自动回退到下一源，示意图始终可离线阅读。",
   "讲解、图表、口诀与自制动画为本站学习整理，不是任何教会的正式文件；权威在圣经，其次在教会公认的信条。",
+  "图标记忆地图的短标题与图标为本站学习辅助，不是 CCI 原文；五种看法可切换，一屏图块短标题完整不截断。点按图块跳到对应段落。",
 ]
 
 def srcfoot(fn):
@@ -243,7 +244,7 @@ def render_page(fn, title, sub, body, hero_cls, extra_head, toc, pageno):
     pn = '<nav class="pn">' + (f'<a href="{prv[0]}">← {prv[1]} {prv[2]}</a>' if prv else '<span></span>') + (f'<a href="{nxt[0]}">{nxt[1]} {nxt[2]} →</a>' if nxt else '<span></span>') + '</nav>'
     maps = 'class="livemap' in body
     head = extra_head + (f'<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v={ASSET_V}">' if maps else '')
-    foot = f'<script src="assets/app.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script>' + (f'<script src="assets/maps.js?v={ASSET_V}" defer></script>' if maps else '')
+    foot = f'<script src="assets/app.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script><script src="assets/mmap.js?v={ASSET_V}" defer></script>' + (f'<script src="assets/maps.js?v={ASSET_V}" defer></script>' if maps else '')
     prefetch = ""
     if prv: prefetch += f'<link rel="prefetch" href="{prv[0]}">'
     if nxt: prefetch += f'<link rel="prefetch" href="{nxt[0]}">'
