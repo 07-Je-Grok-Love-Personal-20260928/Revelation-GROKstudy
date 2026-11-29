@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """校验：①页面上每段 CCI 引文（海德堡/比利时/多特/三大信经）逐字存在于 ccifellowship.org 现场页面与抓取的 JSON；
-②威斯敏斯特引文存在于 RTF-USA 数据；③正文中“……”引号片段对照和合本/CCI/威斯敏斯特，列出未匹配项。"""
+②威斯敏斯特引文存在于 RTF-USA 数据；③正文中“……”引号片段对照和合本修订版或和合本/CCI/威斯敏斯特，列出未匹配项。"""
 import os, re, json, glob, html as H, sys, urllib.request, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, "docs")
 def norm(s): return re.sub(r'[\s\d\^]', '', H.unescape(s))
@@ -63,8 +63,19 @@ for f in glob.glob(os.path.join(ROOT, "build", "cache", "*_*.json")):
     try:
         j = json.load(open(f)); cuv += "".join(str(v) for v in (j.values() if isinstance(j, dict) else j))
     except Exception: pass
-def nq(s): return re.sub(r'[\s　「」『』，。；：、！？“”‘’（）,.;:!?\-—…·]', '', s).replace('祂', '他')
+def nq(s): return re.sub(r'[\s　「」『』，。；：、！？“”‘’（）,.;:!?\-—…·\{\}]', '', s).replace('祂', '他')
 CUV = nq(cuv)
+rcuv_s=""
+rd=os.path.join(ROOT,"docs","assets","data","rcuv")
+if os.path.isdir(rd):
+    for fn in os.listdir(rd):
+        if not fn.endswith(".json"): continue
+        try:
+            j=json.load(open(os.path.join(rd,fn),encoding="utf-8"))
+            for vs in (j.get("v") or {}).values():
+                rcuv_s+="".join(vs.values())
+        except Exception: pass
+RCUV=nq(rcuv_s)
 corpus = json.load(open("/workspace/cci_crawl/corpus.json")); CORP = nq("".join(v.get("text", "") for v in corpus.values()))
 CC = nq(LOCAL); WW = nq(WT)
 unk = []; total = 0
@@ -76,7 +87,7 @@ for p in pages:
         total += 1; n = nq(q)
         if len(n) < 7: continue
         parts = [x for x in re.split(r'……|…', q) if len(nq(x)) >= 4] or [q]
-        if all(nq(x) in CUV or nq(x) in CORP or nq(x) in CC or nq(x) in WW for x in parts): continue
+        if all(nq(x) in RCUV or nq(x) in CUV or nq(x) in CORP or nq(x) in CC or nq(x) in WW for x in parts): continue
         unk.append((fn, q))
 res["prose_quotes"] = total; res["prose_unmatched"] = unk
 json.dump(res, open(os.path.join(ROOT, "build", "verify_report.json"), "w"), ensure_ascii=False, indent=1)
@@ -88,6 +99,6 @@ stats = [["CCI 引文块（海德堡/比利时/多特）", f'{res["cci_blocks"]}
          ["背诵版全文（三大信经 + 海德堡第1、52问）", f'{res["creed_ok"]}/5 与 CCI 页面逐字一致'],
          ["CCI 其他内容节录（《我属于》、疑难解答、导言）", f'{res["cx_ok"]}/{res["cx_paras"]} 段与抓取语料及现场页面一致'],
          ["威斯敏斯特引文（RTF-USA 数据）", f'{res["ws_ok"]}/{res["ws_paras"]} 通过'],
-         ["正文引号片段核对（和合本/CCI/威斯敏斯特）", f'{total} 处引号；≥7 字且未匹配：{len(unk)} 处（多为术语或意译，已人工复核）'],
+         ["正文引号片段核对（和合本修订版或和合本/CCI/威斯敏斯特）", f'{total} 处引号；≥7 字且未匹配：{len(unk)} 处（多为术语或意译，已人工复核）'],
          ["比对方法", "去除空白与脚注数字后做子串比对；“祂/他”视为同字"]]
 json.dump(stats, open(os.path.join(ROOT, "build", "verify_stats.json"), "w"), ensure_ascii=False)

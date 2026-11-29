@@ -137,7 +137,7 @@ def ex_cities():
 
 def page_body():
     b=[]
-    b.append('<div class="callout key-c"><b>💎 怎么使用本页视频</b><p>以下嵌入均来自<strong>已核实的官方频道</strong>（YouTube oEmbed + 页面 <code>playableInEmbed: true</code>，2026-11-14）。封面为官方缩略图，本地保存；<strong>只有你点击播放后</strong>才加载 <code>youtube-nocookie</code> 播放器，不自动播放。圣经工程不是认信改革宗，史普罗部分讲座偏向早期写作说 / 部分过去派——每则都有对照说明。未能核实到圣经工程<strong>官方</strong>哔哩哔哩镜像，本站不嵌入第三方搬运；中国大陆用户可前往 <a href="https://bibleproject.com/zh-hans/" target="_blank" rel="noopener">bibleproject.com/zh-hans</a> 观看或下载官方中文视频，或使用下方官方 YouTube 简体频道链接。</p></div>')
+    b.append('<div class="callout key-c"><b>💎 怎么使用本页视频</b><p>点封面才加载播放器，不自动播放。每则都标明来源、时长、语言，并附改革宗对照说明。核实方法、版权来源与哔哩哔哩说明见本页底部「资料与说明」。</p></div>')
     b.append('<h2 id="v0">一、本站自制动画讲解（离线可用）</h2>')
     b.append(ex_parallel()+ex_cities())
     b.append('<h2 id="v1">二、圣经工程官方动画（简体中文配音）</h2>')

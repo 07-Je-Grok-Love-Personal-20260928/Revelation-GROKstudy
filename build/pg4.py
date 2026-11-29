@@ -31,18 +31,19 @@ def memory():
 def sources(stats):
     S=[("信经与信条（逐字引用来源）",[("CCI 使徒信经",CREEDS["apostles"]["url"]),("CCI 尼西亚信经",CREEDS["nicene"]["url"]),("CCI 亚他那修信经",CREEDS["athanasian"]["url"]),("CCI 海德堡要理问答","https://ccifellowship.org/books/book-of-praise/confessions/heidelberg-catechism"),("CCI 比利时信条","https://ccifellowship.org/books/book-of-praise/confessions/the-belgic-confession"),("CCI 多特信经","https://ccifellowship.org/books/book-of-praise/confessions/canons-of-dort")]),
        ("CCI 其他内容（逐字节录）",[("《我属于》第19主日（Visscher）：千禧年观点","https://ccifellowship.org/books/i-belong/19"),("CCI 疑难解答：十四万四千","https://ccifellowship.org/faq"),("延伸：讲道《启示录5:9-14》","https://ccifellowship.org/sermons/text/102"),("延伸：《敬拜之美》","https://ccifellowship.org/books/the-beauty-of-church-worship/5")]),
-       ("经文与地图",[("和合本（CUV）经文：getBible API","https://api.getbible.net/v2/cus/66/1.json"),("Natural Earth 地图数据（公有领域）","https://www.naturalearthdata.com/")]),
+       ("经文与地图",[("和合本修订版（RCUV 2010，简体）：信望爱站 bible.fhl.net JSON API（version=rcuv, gb=1），本站离线打包","https://bible.fhl.net/"),("在线阅读：bible.com 和合本修订版（RCUVSS）","https://www.bible.com/bible/140/REV.1.RCUVSS"),("Natural Earth 地图数据（公有领域）","https://www.naturalearthdata.com/")]),
        ("改革宗参考（延伸阅读，未直接引用原文）",[("ccreformed.org","https://www.ccreformed.org/"),("reformedbeginner.net","https://reformedbeginner.net/"),("加拿大改革宗教会 CanRC","https://canrc.org/"),("北美联合改革宗教会 URCNA","https://www.urcna.org/"),("传承改革宗教会 HRC","https://heritagereformed.com/"),("基督教改革宗教会 PRCA","https://prca.org/"),("正统长老会 OPC","https://opc.org/"),("Mid-America Reformed Seminary","https://www.midamerica.edu/"),("Canadian Reformed Theological Seminary","https://crts.ca/"),("Puritan Reformed Theological Seminary","https://prts.edu/")]),
        ("解经著作（观点来源，未引原文）",[("William Hendriksen,《得胜有余》More Than Conquerors（1939）：七段渐进平行",""),("G. K. Beale, The Book of Revelation (NIGTC, 1999)：旧约暗引与折衷理想派",""),("Simon Kistemaker, Revelation (NTC, 2001)",""),("Anthony Hoekema,《圣经与未来》The Bible and the Future（1979）：无千禧年",""),("Cornelis Venema, The Promise of the Future（2000）",""),("Dennis Johnson,《羔羊的胜利》Triumph of the Lamb（2001）","")]),
        ("威斯敏斯特标准（比较用）",[("RTF-USA 简体中文译本（贾少彬 译），本站引文取自其数据","https://rtf-usa.org/")])]
     b=['<h2 id="s1">🔖 来源</h2>']
     for k,(t,L) in enumerate(S): b.append(f'<h3 id="s1-{k}">{t}</h3><ul class="src">'+"".join((f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' if u else f'<li>{n}</li>') for n,u in L)+'</ul>')
     b.append('<h2 id="s2">✅ 校验结果（构建时自动生成）</h2>'+tbl(["项目","结果"],[(f'<b>{k}</b>',str(v)) for k,v in stats]))
-    b.append('<h2 id="s3">⚠️ 说明与局限</h2><ul class="src"><li>信条引文逐字取自 ccifellowship.org 的中文译本（构建时与线上原文程序比对）；其他译本措辞可能不同。</li><li>年代多为学界近似值；写作年代采晚期说（约 95 年），并列出早期说。</li><li>四种解经学派与千禧年观点力求公平陈述；本站立场为欧陆改革宗常见的渐进平行与无千禧年。</li><li>地图路线为示意，不代表精确的古代道路。</li><li>讲解、口诀与图表为本站学习整理，不是任何教会的正式文件；权威在圣经，其次在教会公认的信条。</li></ul>')
+    b.append('<p class="note">说明、局限与经文译本信息已移至本页最底部「资料与说明」。</p>')
     b.append(f'<h2 id="s4">🗂️ 版本</h2>'+tbl(["版本","日期","说明"],[
         ("v1.0.0","2026-10-31（台北时间）","首次发布：22 章逐章深读、整本圣经与圣约、背景时间线与两幅静态地图、结构与解经、七教会、十大教义、三大信经背诵、三项联合信条对比、记忆自测。"),
         ("v2.0.0","2026-11-14（台北时间）","地图升级：每幅配离线示意图 + 本地 Leaflet 实时地图（多底图自动回退）。性能与笔记标记优化。七城考古与九幅历史地理图。"),
         ("v3.0.0","2026-11-14（台北时间）","新增视频页：圣经工程官方简体上/下集、Ligonier 官方四则（均 oEmbed 核实）；点击后才加载 youtube-nocookie；自制离线动画讲解渐进平行与两座城。"),
-        (VER,f"{DATE}（台北时间）","全书三级可折叠目录（一、二、 / 1.1 / 1.1.1），横向可拖曳调宽并记忆宽度；滚动侦测改 IntersectionObserver；内容可见性与 View Transitions / 预加载。新增罗马七丘近景与行业公会情景图，底图增补 Esri 国家地理与 CyclOSM。"),
+        ("v4.0.0","2026-11-14（台北时间）","全书三级可折叠目录（一、二、 / 1.1 / 1.1.1），横向可拖曳调宽并记忆宽度；滚动侦测改 IntersectionObserver；内容可见性与 View Transitions / 预加载。新增罗马七丘近景与行业公会情景图，底图增补 Esri 国家地理与 CyclOSM。"),
+        (VER,f"{DATE}（台北时间）","经文出处全部可点按，弹出和合本修订版（RCUV 2010）离线经文；资料说明移至各页底部。新增旧约暗引索引、七福与颂歌可视化、讲道应用十则、真假敬拜与新耶路撒冷示意图。"),
     ]))
     return "".join(b)

@@ -1,4 +1,4 @@
-/* 启示录深读 GROKstudy v4.0.0 */
+/* 启示录深读 GROKstudy v5.0.0 */
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -156,21 +156,15 @@ if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
   $$('.reveal').forEach(function(el){io.observe(el)});
 }else $$('.reveal').forEach(function(el){el.classList.add('in')});
-/* verse popover */
-var pop=null;
-function hidePop(){if(pop){pop.remove();pop=null}}
+function hidePop(){if(window.__verse)window.__verse.close()}
+/* 旧约暗引索引筛选（事件委托） */
 document.addEventListener('click',function(e){
-  var b=e.target.closest('.vs');
-  if(!b){if(!e.target.closest('#pop'))hidePop();return}
-  e.preventDefault();var same=pop&&pop._src===b;hidePop();if(same)return;
-  pop=document.createElement('div');pop.id='pop';pop._src=b;pop.setAttribute('role','dialog');
-  pop.textContent=b.dataset.t;var sm=document.createElement('small');sm.textContent='— '+b.textContent+'（和合本）';pop.appendChild(sm);
-  document.body.appendChild(pop);
-  var r=b.getBoundingClientRect(),pw=pop.offsetWidth,x=Math.min(Math.max(8,r.left+scrollX),scrollX+document.documentElement.clientWidth-pw-8),y=r.bottom+scrollY+8;
-  if(r.bottom+pop.offsetHeight+16>innerHeight&&r.top>pop.offsetHeight+16)y=r.top+scrollY-pop.offsetHeight-8;
-  pop.style.left=x+'px';pop.style.top=y+'px';
+  var b=e.target.closest('.otf'); if(!b)return;
+  var bar=b.closest('.ot-filter'); if(!bar)return;
+  $$('.otf',bar).forEach(function(x){x.classList.toggle('on',x===b)});
+  var f=b.dataset.ot;
+  $$('.ote').forEach(function(tr){tr.classList.toggle('hid',f!=='all'&&tr.dataset.ot!==f)});
 });
-addEventListener('resize',hidePop);
 /* flip cards */
 document.addEventListener('click',function(e){var f=e.target.closest('.flip');if(f&&!e.target.closest('.vs'))f.classList.toggle('on')});
 document.addEventListener('keydown',function(e){var f=e.target.closest&&e.target.closest('.flip');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.classList.toggle('on')}});

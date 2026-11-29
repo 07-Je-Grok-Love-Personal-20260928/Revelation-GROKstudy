@@ -2,7 +2,7 @@
 import json, re, html as H
 from bible import verses
 CCI = "/workspace/cci"
-VER = "v4.0.0"; DATE = "2026-11-14"; ASSET_V = "20261114v4"
+VER = "v5.0.0"; DATE = "2026-11-29"; ASSET_V = "20261129v5"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -50,18 +50,18 @@ VCACHE = {}
 def vtext(ref):
     if ref in VCACHE: return VCACHE[ref]
     t = None
-    m = re.match(r'^(\D+?)(\d+):(\d+)(?:-(\d+))?$', ref)
-    if m:
-        try: t = verses(ref)
-        except Exception as e: print("VERSE FAIL", ref, e); t = None
+    try:
+        import rcuv
+        t = rcuv.verses(ref)
+    except Exception as e:
+        print("RCUV FAIL", ref, e); t = None
     VCACHE[ref] = t; return t
 
 def md(s):
     s = esc(s).replace("&quot;", "\"")
     def vref(m):
-        r = H.unescape(m.group(1)); t = vtext(r)
-        if t: return f'<button type="button" class="vs" data-t="{esc(t)}">{esc(r)}</button>'
-        return f'<span class="vs0">{esc(r)}</span>'
+        # 只输出出处文字，由 vref.wrap 统一套上可点击标记（弹出 RCUV，不把经文写进 HTML）
+        return esc(H.unescape(m.group(1)))
     s = re.sub(r'\{\{(.+?)\}\}', vref, s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b class="key">\1</b>', s)
     s = re.sub(r'!!(.+?)!!', r'<span class="hard">\1</span>', s)
@@ -76,8 +76,10 @@ def call(kind, title, text):
     return f'<div class="callout {kind}-c"><b>{ic.get(kind,"💡")} {title}</b><p>{md(text)}</p></div>'
 
 def verse_card(ref, cls=""):
-    t = vtext(ref); assert t, ref
-    return f'<figure class="kv {cls}"><blockquote>{esc(t)}</blockquote><figcaption>— {esc(ref)}（和合本）</figcaption></figure>'
+    import rcuv
+    t = rcuv.verses(ref)
+    assert t, ref
+    return f'<figure class="kv {cls}"><blockquote>{esc(t)}</blockquote><figcaption>— {esc(ref)}（和合本修订版）</figcaption></figure>'
 
 NAV = [("index.html","🏠","首页"),("bible.html","📜","整本圣经·圣约"),("history.html","🗺️","背景·时间·地图"),("structure.html","🧩","结构·解经"),
        ("churches.html","🕯️","七教会 1–3"),("seals.html","📯","印与号 4–11"),("conflict.html","🐉","大争战 12–16"),("victory.html","👑","得胜·新天地 17–22"),
@@ -183,7 +185,37 @@ def page(fn, title, sub, body, hero_cls="", extra_head=""):
     _PAGES.append((fn, title, sub, body, hero_cls, extra_head))
     return "\0PENDING\0"
 
+
+PAGE_SRC = {
+  "index.html": ["笔记标记说明见本页「颜色与标记」；经文出处为可点击的和合本修订版弹出。"],
+  "bible.html": ["「宗主条约」格式与七封书信的对应，参改革宗学者 Meredith Kline 等对圣约结构的研究；本站只取这一观察，不作其全部体系的背书。"],
+  "history.html": ["年表年代多为学界常用近似值；写作年代本站采晚期说（约主后 95 年），并并列早期说。地图路线为示意，不代表可复原的精确古道。"],
+  "structure.html": ["四种解经学派与千禧年观点力求公平陈述；本站立场为欧陆改革宗常见的渐进平行与无千禧年。"],
+  "churches.html": ["七城考古与文化特征据公开遗址说明与书信本文整理，路线为示意。"],
+  "videos.html": ["嵌入视频均来自已核实的官方频道（YouTube oEmbed + 页面 playableInEmbed: true，2026-11-14 核对）。封面为官方缩略图并本地保存；仅在点击后加载 youtube-nocookie，不自动播放。圣经工程不是认信改革宗；史普罗部分讲座偏向早期写作说 / 部分过去派，各则有对照说明。未能核实圣经工程官方哔哩哔哩镜像，故不嵌入第三方搬运；可在 bibleproject.com/zh-hans 观看官方中文。"],
+  "creeds.html": ["三大信经背诵版正文逐字取自 ccifellowship.org《敬拜手册·普世信经》。只按句号/分号分行以便背诵，不改标点与字词；亚他那修信经保留原文编号。"],
+  "forms.html": ["三项联合信条导言与引文逐字取自 ccifellowship.org《敬拜手册》。"],
+  "doctrine.html": ["信条对照中的欧陆改革宗引文逐字取自 CCI；威斯敏斯特标准据 RTF-USA 简体译本，仅作比较。"],
+  "sources.html": ["校验表由构建时 verify.py 自动生成。","信条中译以外的其他译本措辞可能不同。","年代多为学界近似值；写作年代采晚期说（约 95 年），并列出早期说。","四种解经学派与千禧年观点力求公平陈述；本站立场为欧陆改革宗常见的渐进平行与无千禧年。","地图路线为示意，不代表可复原的精确古道。"],
+  "memory.html": ["口诀、翻卡与计划为本站记忆整理，不是教会正式文件。"],
+}
+
+COMMON_SRC = [
+  "信经与信条引文逐字取自 <a href=\"https://ccifellowship.org/books/book-of-praise\" target=\"_blank\" rel=\"noopener\">ccifellowship.org《敬拜手册》</a>，构建时与现场页面程序核对。",
+  "弹出经文与钥节卡为「和合本修订版」（RCUV 2010，简体），取自信望爱站 <a href=\"https://bible.fhl.net/\" target=\"_blank\" rel=\"noopener\">bible.fhl.net</a> JSON API（version=rcuv, gb=1），本站按实际引用离线打包，断网可查阅。在线阅读链至 bible.com 和合本修订版（RCUVSS）。若某节在修订版中并入上下文或仅见于部分古卷，弹出层会标明，绝不悄悄换成其他译本。",
+  "示意地图底图使用 Natural Earth 公有领域数据；实时地图可切换 OpenStreetMap、Esri、OpenTopo、Wikimedia、CARTO、高德、CyclOSM 等源，失败自动回退到下一源，示意图始终可离线阅读。",
+  "讲解、图表、口诀与自制动画为本站学习整理，不是任何教会的正式文件；权威在圣经，其次在教会公认的信条。",
+]
+
+def srcfoot(fn):
+    items = COMMON_SRC + PAGE_SRC.get(fn, [])
+    lis = "".join(f"<li>{x}</li>" for x in items)
+    return (f'<section class="srcfoot" id="srcfoot"><details><summary>📚 本页资料与说明</summary>'
+            f'<ul>{lis}</ul></details></section>')
+
 def write_all(D):
+    import vref
+    vref.REFS.clear(); vref.STATS['refs']=0; vref.STATS['pages'].clear()
     nav_title = {h: t for h, _, t in NAV}
     built = []
     for i, (fn, title, sub, body, hero_cls, extra_head) in enumerate(_PAGES, 1):
@@ -194,8 +226,14 @@ def write_all(D):
     for i, fn, title, sub, body, hero_cls, extra_head, heads in built:
         toc = site_toc(pages_meta, fn)
         html = render_page(fn, title, sub, body, hero_cls, extra_head, toc, i)
+        import vref
+        n0 = vref.STATS['refs']
+        html = vref.wrap(html)
+        vref.STATS['pages'][fn] = vref.STATS['refs'] - n0
         open(f"{D}/{fn}", "w", encoding="utf-8").write(html)
-        print("wrote", fn, len(html)//1024, "KB", len(heads), "heads")
+        print("wrote", fn, len(html)//1024, "KB", len(heads), "heads", "refs", vref.STATS['pages'][fn])
+    import vref, rcuv, os
+    st = rcuv.build_json(D, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vstats.json"))
     _PAGES.clear()
 
 def render_page(fn, title, sub, body, hero_cls, extra_head, toc, pageno):
@@ -205,7 +243,7 @@ def render_page(fn, title, sub, body, hero_cls, extra_head, toc, pageno):
     pn = '<nav class="pn">' + (f'<a href="{prv[0]}">← {prv[1]} {prv[2]}</a>' if prv else '<span></span>') + (f'<a href="{nxt[0]}">{nxt[1]} {nxt[2]} →</a>' if nxt else '<span></span>') + '</nav>'
     maps = 'class="livemap' in body
     head = extra_head + (f'<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v={ASSET_V}">' if maps else '')
-    foot = f'<script src="assets/app.js?v={ASSET_V}" defer></script>' + (f'<script src="assets/maps.js?v={ASSET_V}" defer></script>' if maps else '')
+    foot = f'<script src="assets/app.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script>' + (f'<script src="assets/maps.js?v={ASSET_V}" defer></script>' if maps else '')
     prefetch = ""
     if prv: prefetch += f'<link rel="prefetch" href="{prv[0]}">'
     if nxt: prefetch += f'<link rel="prefetch" href="{nxt[0]}">'
@@ -241,13 +279,14 @@ def render_page(fn, title, sub, body, hero_cls, extra_head, toc, pageno):
         '<span class="term">术语（青色虚线）</span>'
         '<span class="mem">记忆钩（橙色波线）</span>'
         '<span class="app">应用（绿色实线）</span>'
-        '<button type="button" class="vs" data-t="点按蓝色经文出处，可弹出和合本经文。">经文出处</button>'
+        '<span class="lg-vr">📖 点按蓝色出处，弹出和合本修订版</span>'
         '<span class="lg-cci">📘📗📕📒 CCI 逐字引文</span>'
         '<span class="lg-cci">📙 威斯敏斯特</span>'
         '<span class="lg-cci">区块：💎重点 ⚠️难点 🧠记忆 📘信条 🌱应用</span>'
         '</div></div>'
         f'{body}{pn}'
-        f'<footer class="foot glass"><p>启示录深读 · Revelation-{DATE.replace("-","")}-{VER}-GROKstudy · 信经与信条引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（构建时程序核对）；经文为和合本。讲解、图表与口诀为本站学习整理。</p></footer>'
+        f'{srcfoot(fn)}'
+        f'<footer class="foot glass"><p>启示录深读 · Revelation-{DATE.replace("-","")}-{VER}-GROKstudy · <a href="#srcfoot">本页资料与说明</a></p></footer>'
         '</main><button id="totop" class="fab" aria-label="回到顶部">↑</button>'
         f'{foot}</body></html>'
     )

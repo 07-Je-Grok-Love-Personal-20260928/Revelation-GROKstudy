@@ -5,7 +5,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D=os.path.join
 PAGES=[f for f in sorted(os.listdir(D)) if f.endswith(".html")]
 WIDTHS=((360,740),(390,844),(768,1024),(1024,768),(1440,900))
 JS=r"""()=>{const de=document.documentElement,vw=de.clientWidth,res={sw:de.scrollWidth,vw:vw,off:[],clip:[],hdr:[]};
-const scrollers=n=>{for(let p=n.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(/(auto|scroll|hidden)/.test(s.overflowX)&&p!==document.body&&p!==de)return true;if(p.id==='toc'||p.id==='navdrop'||p.classList.contains('lm-view')||p.classList.contains('leaflet-container')||p.classList.contains('schematic'))return true}return false};
+const scrollers=n=>{for(let p=n.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(/(auto|scroll|hidden)/.test(s.overflowX)&&p!==document.body&&p!==de)return true;if(p.id==='toc'||p.id==='navdrop'||p.classList.contains('lm-view')||p.classList.contains('leaflet-container')||p.classList.contains('schematic')||p.id==='vpop'||p.classList.contains('vpop'))return true}return false};
 document.querySelectorAll('main *').forEach(n=>{const r=n.getBoundingClientRect();if(!r.width||getComputedStyle(n).position==='fixed')return;
  if((r.right>vw+2||r.left<-2)&&!scrollers(n))res.off.push((n.className||n.tagName)+' '+Math.round(r.left)+'→'+Math.round(r.right));
  const s=getComputedStyle(n);if(['P','LI','TD','B','SPAN','A','H2','H3','H4','SMALL'].includes(n.tagName)&&s.overflowX==='visible'&&n.scrollWidth>n.clientWidth+2&&n.clientWidth>0&&s.display!=='inline'&&!scrollers(n))res.clip.push(n.tagName+'.'+n.className+':'+n.textContent.slice(0,20))});
@@ -73,6 +73,39 @@ TOC_JS=r"""async () => {
   return log;
 }"""
 
+
+VERSE_JS=r"""async () => {
+  const log=[];
+  const vrs=[...document.querySelectorAll('main .vr[data-r]')];
+  log.push('vr:'+vrs.length);
+  if(!vrs.length) return log;
+  const pick=[];
+  pick.push(vrs[0]);
+  const tab=document.querySelector('main table .vr[data-r]');
+  if(tab) pick.push(tab);
+  // near right / bottom edges of first screenful
+  const edge=vrs.find(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth-80||r.bottom>innerHeight-80});
+  if(edge) pick.push(edge);
+  const last=vrs[vrs.length-1]; if(last && !pick.includes(last)) pick.push(last);
+  for(const el of pick.slice(0,5)){
+    el.scrollIntoView({block:'center'});
+    await new Promise(r=>setTimeout(r,40));
+    el.click();
+    await new Promise(r=>setTimeout(r,120));
+    const pop=document.getElementById('vpop');
+    log.push('open:'+(pop && !pop.hidden ? (pop.classList.contains('sheet')?'sheet':'pop') : 'fail'));
+    // toggle close
+    el.click();
+    await new Promise(r=>setTimeout(r,60));
+    log.push('toggle:'+( !document.getElementById('vpop') || document.getElementById('vpop').hidden ? 'closed':'open'));
+    el.click();
+    await new Promise(r=>setTimeout(r,80));
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    await new Promise(r=>setTimeout(r,40));
+    log.push('esc:'+( !document.getElementById('vpop') || document.getElementById('vpop').hidden ? 'closed':'open'));
+  }
+  return log;
+}"""
 def launch(p):
     return p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--headless=new","--no-sandbox","--disable-dev-shm-usage"])
 
@@ -93,9 +126,11 @@ async def main():
                 await pg.wait_for_timeout(80)
                 toc=await pg.evaluate(TOC_JS)
                 await pg.wait_for_timeout(80)
+                verse=await pg.evaluate(VERSE_JS)
+                await pg.wait_for_timeout(80)
                 # after TOC expand, check overflow again at current width
                 assert "启示录" in await pg.title(), f
-                r=await pg.evaluate(JS); r["errs"]=errs[:]; r["clicks"]=clicks; r["toc"]=toc; errs.clear()
+                r=await pg.evaluate(JS); r["errs"]=errs[:]; r["clicks"]=clicks; r["toc"]=toc; r["verse"]=verse; errs.clear()
                 ok = r["sw"]<=r["vw"]+2 and not r["off"] and not r["clip"] and not r["hdr"] and not r["errs"]
                 # desktop: also check min/max toc widths for overflow
                 if w>=1024 and f in ("history.html","index.html","churches.html"):
@@ -128,6 +163,21 @@ async def main():
                       document.querySelectorAll('#toc .toc-n.fold').forEach(li=>li.classList.remove('fold'));}""")
                     await pg.wait_for_timeout(200)
                     await pg.screenshot(path=os.path.join(OUT,"v4-tablet-toc.png"),full_page=False)
+                if w==1440 and f=="bible.html":
+                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-off');}""")
+                    el=pg.locator('main .vr[data-r]').first
+                    await el.scroll_into_view_if_needed()
+                    await el.click()
+                    await pg.wait_for_timeout(300)
+                    await pg.screenshot(path=os.path.join(OUT,"v5-desktop-verse-popover.png"),full_page=False)
+                    await pg.keyboard.press("Escape")
+                if w==390 and f=="bible.html":
+                    el=pg.locator('main .vr[data-r]').first
+                    await el.scroll_into_view_if_needed()
+                    await el.click()
+                    await pg.wait_for_timeout(300)
+                    await pg.screenshot(path=os.path.join(OUT,"v5-mobile-verse-sheet.png"),full_page=False)
+                    await pg.keyboard.press("Escape")
             await ctx.close()
         await b.close()
     srv.terminate(); json.dump(rep,open(os.path.join(OUT,"qa.json"),"w"),ensure_ascii=False,indent=1); print("BAD PAGES",bad)

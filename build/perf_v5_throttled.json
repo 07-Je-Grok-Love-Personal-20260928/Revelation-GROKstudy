@@ -1,0 +1,40 @@
+{
+  "desktop": {
+    "label": "desktop",
+    "wall": 3.797,
+    "dcl": 876.8,
+    "load": 887.8,
+    "fp": 924,
+    "fcp": 924,
+    "nodes": 2296,
+    "blur": 0,
+    "ms": 2521.2,
+    "frames": 153,
+    "fps": 60.7,
+    "longGaps20ms": 0,
+    "longTasks": 1,
+    "longTaskMs": 732,
+    "tbt": 682,
+    "inp_click_ms": 43.5,
+    "scrollH": 25842
+  },
+  "mobile": {
+    "label": "mobile",
+    "wall": 3.463,
+    "dcl": 478.1,
+    "load": 490.1,
+    "fp": 484,
+    "fcp": 484,
+    "nodes": 2296,
+    "blur": 0,
+    "ms": 2518,
+    "frames": 152,
+    "fps": 60.4,
+    "longGaps20ms": 0,
+    "longTasks": 1,
+    "longTaskMs": 350,
+    "tbt": 300,
+    "inp_click_ms": 40.5,
+    "scrollH": 28492
+  }
+}

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import json, re
+from modules import preach_apps
 from common import md, esc, cq, cx, wq, verse_card, vtext, VER, DATE, CREEDS, HCQ, QUOTES, strip
 from chap import SECS, ALLC, SEC_OF
 from pg1 import tbl, flow
@@ -21,10 +22,11 @@ T=[("d1","👑","神的主权与护理","第4章是全书的中心：在罗马�
 def doctrine():
     b=['<div class="dmap glass reveal"><div class="dm-c">🌅 启示录教义<br><small>十大主题</small></div><div class="dm-r">'+"".join(f'<a href="#{i}" class="dm-n" style="--i:{k}">{ic} {t}</a>' for k,(i,ic,t,*_) in enumerate(T))+'</div></div>']
     for i,ic,t,s,refs,qs,w in T:
-        b.append(f'<h2 id="{i}">{ic} {t}</h2><div class="card glass"><p>{md(s)}</p><p class="refs">📖 主要经文：{esc(refs)}</p></div>')
+        b.append(f'<h2 id="{i}">{ic} {t}</h2><div class="card glass" data-bk="REV"><p>{md(s)}</p><p class="refs">📖 主要经文：{esc(refs)}</p></div>')
         b.append('<div class="confs">'+"".join(cq(q) for q in qs)+(wq(w[0],*w[1:]) if w and w[0]=='wcf' else (wq(w[0],w[1]) if w else ""))+'</div>')
     b.append('<h2 id="dz">📋 末世教义：三项联合信条 vs 威斯敏斯特</h2>'+tbl(["主题","三项联合信条","威斯敏斯特标准"],[("再来","BC 37：有形有体、大荣耀；HC 52：安慰","WCF 33.1-3；WLC 88"),("死后","HC 57：灵魂立刻被提到基督那里","WCF 32.1；WSC 37；WLC 86"),("复活","HC 57-58；BC 37：与以前的身体联合","WCF 32.2-3；WSC 38；WLC 87"),("审判","BC 37：案卷展开（启20:12）；对选民是喜乐","WCF 33.1-2；WLC 89-90"),("千禧年","未明言；BC 37 的次序与无千禧年一致","未明言；后千禧年与无千禧年者都接受"),("敌基督","未明言","WCF 25.6（原版）：教皇是敌基督"),("语气","**安慰性**（BC 37：「我们极其盼望那日的到来」）","**系统性**、警醒（33.3）")]))
     b.append(wq('wsc',37)+wq('wlc',90))
+    b.append(preach_apps())
     return "".join(b)
 # ───────────── 三项联合信条
 def forms():

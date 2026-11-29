@@ -1,27 +1,27 @@
 {
  "cx_paras": 14,
  "cx_ok": 14,
- "cci_blocks": 74,
- "cci_paras": 116,
- "cci_live_ok": 116,
- "cci_local_ok": 116,
+ "cci_blocks": 75,
+ "cci_paras": 118,
+ "cci_live_ok": 118,
+ "cci_local_ok": 118,
  "creed_ok": 5,
  "ws_paras": 13,
  "ws_ok": 13,
  "fail": [],
- "prose_quotes": 512,
+ "prose_quotes": 547,
  "prose_unmatched": [
   [
    "bible.html",
    "必用铁杖辖管他们"
   ],
   [
-   "churches.html",
-   "我服事他八十六年……"
+   "bible.html",
+   "我作你们的神，你们作我的子民"
   ],
   [
    "churches.html",
-   "他们必仰望我，就是他们所扎的"
+   "我服事他八十六年……"
   ],
   [
    "churches.html",
@@ -70,10 +70,6 @@
   [
    "memory.html",
    "结构 + 旧约背景 + 记忆钩"
-  ],
-  [
-   "seals.html",
-   "打仗……饥荒、地震。这都是灾难的起头"
   ],
   [
    "structure.html",

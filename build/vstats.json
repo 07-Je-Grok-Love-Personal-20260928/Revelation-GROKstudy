@@ -1,0 +1,27 @@
+{
+"refs": 948,
+"unique_refs": 512,
+"pages": {
+"index.html": 8,
+"bible.html": 261,
+"history.html": 34,
+"structure.html": 51,
+"churches.html": 60,
+"seals.html": 112,
+"conflict.html": 82,
+"victory.html": 107,
+"doctrine.html": 99,
+"creeds.html": 36,
+"forms.html": 22,
+"videos.html": 7,
+"memory.html": 69,
+"sources.html": 0
+},
+"needed": 710,
+"embedded": 710,
+"missing": [],
+"omitted_in_rcuv": [],
+"chapters_with_headings": 123,
+"books": 41,
+"kb": 104
+}

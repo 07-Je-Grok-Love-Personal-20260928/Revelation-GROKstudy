@@ -1,3 +1,4 @@
+from modules import svg_worship, svg_cube
 # -*- coding: utf-8 -*-
 """离线示意图（inline SVG）+ 实时 Leaflet 地图（多底图、自动回退）。"""
 import json
@@ -345,7 +346,7 @@ def history_maps():
     ]
     b=[]
     b.append('<h2 id="h3">四、地图与历史地理</h2>')
-    b.append('<div class="callout key-c"><b>💎 怎么用这些地图</b><p>每一幅都先给<strong>离线示意图</strong>（画在页面里，断网也能看），再配<strong>实时地图</strong>。实时底图默认「自动」：按你的网络从 OSM、Esri、OpenTopo、Wikimedia、CARTO、高德、CyclOSM 等源中选用，某一源失败就立刻换下一个；若全部失败，示意图仍在。可随时手动切换底图（含卫星影像）。</p></div>')
+    b.append('<div class="callout key-c"><b>💎 怎么用这些地图</b><p>上图是画在页面里的<strong>离线示意图</strong>（断网可看），下图是可切换的<strong>实时地图</strong>。某一底图失败会自动换下一个；若全部失败，示意图仍在。底图来源与失败回退说明见本页底部「资料与说明」。</p></div>')
     b.append(pair("patmos", "🏝️ 拔摩岛：流放与启示的地点", "h3a",
         "以弗所西南约 90 公里的爱琴海小岛（约 34 平方公里）。罗马对较有身份者的流放（relegatio）常选此类岛屿。岛上传统「启示洞」与圣约翰修道院是后来朝圣建筑，但「约翰在拔摩」是经文本身的记录。",
         svg_patmos(), (37.325, 26.548), 11,
@@ -416,7 +417,10 @@ def conflict_maps():
                    "河水「干了」是象征：神为最后的对抗除去阻碍，不是一条河的水文变化。",
                    svg_euphrates(), (35.5, 40.0), 5,
                    [mk("babylon","巴比伦在河畔。","#ff9f43"), mk("euphrates_src","河源。","#3fa9ff"), mk("euphrates_mouth","入海口。","#3fa9ff")],
-                   [dict(pts=[[P[k][0],P[k][1]] for k in ("euphrates_src","carchemish","babylon","euphrates_mouth")], c="#3fa9ff", label="幼发拉底")]))
+                   [dict(pts=[[P[k][0],P[k][1]] for k in ("euphrates_src","carchemish","babylon","euphrates_mouth")], c="#3fa9ff", label="幼发拉底")])
+            + '<h3 id="g3">⚖️ 真假敬拜对照</h3>'
+            + '<p class="note">争战的本质不是地图上的两军对垒，而是敬拜谁。龙仿冒三一，兽仿冒羔羊的死而复活；印记首先是归属。</p>'
+            + f'<figure class="schematic" aria-label="真假敬拜对照">{svg_worship()}<figcaption>📐 离线示意图：两条路，没有第三座城。</figcaption></figure>')
 
 def victory_maps():
     return ('<h2 id="vmaps">相关地图：两座城的结局</h2>'
@@ -433,7 +437,10 @@ def victory_maps():
                    svg_sevenhills(), (41.890, 12.490), 14,
                    [mkx("palatine","帕拉蒂尼丘",41.8894,12.4878,"奥古斯都宫殿与罗慕路斯传统。","#ffc857"),
                     mkx("capitoline","卡比托利欧丘",41.8934,12.4828,"朱庇特神庙与元老院。","#ff6b8b"),
-                    mk("rome","城心：广场与斗兽场一带。","#fb7185")]))
+                    mk("rome","城心：广场与斗兽场一带。","#fb7185")])
+            + '<h3 id="v4">📐 新耶路撒冷的形状：整座城是至圣所</h3>'
+            + '<p class="note">启 21:16 城是四方形且长宽高相等——与会幕至圣所同一形状。不是施工图，是「神与人同住」的形状：城里没有殿，因为主神和羔羊就是殿。</p>'
+            + f'<figure class="schematic" aria-label="新耶路撒冷正方体示意">{svg_cube()}<figcaption>📐 离线示意图：至圣所扩大为一座城。</figcaption></figure>')
 
 def churches_live():
     ms=[mk(c["k"], f'{c["n"]}（{c["en"]}，今{c["today"]}）。{c["title"]}。称赞：{c["praise"]}；责备：{c["rebuke"]}。', c["col"]) for c in CH]
