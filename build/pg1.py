@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 from modules import ot_echo, titles_ot
 from common import md, esc, cq, cx, wq, verse_card, VER, DATE, call
@@ -9,8 +10,28 @@ def flow(steps, end, link=False):
     s='<div class="flow">'
     for i,t in enumerate(steps): s+=f'<div class="fstep reveal"><span class="n">{i+1}</span>{md(t)}</div><i class="farr">➜</i>'
     return s+f'<div class="fstep end">🌅 {md(end)}</div></div>'
-def tbl(head, rows, cls=""):
-    return f'<div class="tbl"><table class="{cls}"><thead><tr>'+"".join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'+"".join('<tr>'+"".join(f'<td>{md(c) if isinstance(c,str) else c}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table></div>'
+class Raw(str):
+    """Mark trusted HTML cell so tbl() does not escape it."""
+    pass
+
+def _plain_th(h):
+    return re.sub(r'<[^>]+>', '', str(h)).strip()
+
+def tbl(head, rows, cls="", wide=False, row_ids=None):
+    is_wide = wide or cls in ("sev", "vw", "cmp") or len(head) >= 5
+    wcls = "tbl tbl-wide" if is_wide else "tbl tbl-stack"
+    cue = '<div class="tbl-cue" aria-hidden="true">← 左右滑动查看完整对照 →</div>' if is_wide else ''
+    labs = [_plain_th(h) for h in head]
+    trs = []
+    for idx, r in enumerate(rows):
+        rid = f' id="{row_ids[idx]}"' if row_ids and idx < len(row_ids) and row_ids[idx] else ''
+        tds = []
+        for j, c in enumerate(r):
+            lab = esc(labs[j]) if j < len(labs) else ''
+            val = str(c) if isinstance(c, Raw) else (md(c) if isinstance(c, str) else str(c))
+            tds.append(f'<td data-label="{lab}">{val}</td>')
+        trs.append(f'<tr{rid}>{"".join(tds)}</tr>')
+    return f'<div class="{wcls}">{cue}<table class="{cls}"><thead><tr>'+"".join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'+"".join(trs)+'</tbody></table></div>'
 # ───────────── 首页
 def index():
     b=['<div class="intro2 glass reveal"><p>'+md("《启示录》不是末日密码本，而是**复活得胜的基督写给受苦教会的安慰书**。它把整本圣经的线索——创造、堕落、出埃及、圣殿、大卫的国、先知的盼望——全部收拢在**宝座中「像是被杀过的」羔羊**（{{启5:6}}）这一个异象里。本站先从**整本圣经与圣约**看全景，再走进**真实背景、时间与地图**，掌握**结构与解经方法**（渐进平行、无千禧年），然后逐章深读 22 章（结构、旧约背景、解经、!!难点!!、==圣约神学==、CCI 逐字信条对照、应用、记忆钩），最后用**教义主题**、**三大信经**、**三项联合信条**与**记忆自测**收拢。")+'</p></div>']
@@ -28,13 +49,13 @@ def index():
         ("⚖️","审判必然临到","印、号、碗层层加强，七次走到历史终点：神是公义的。"),
         ("🌅","神要与人同住","新天新地、新耶路撒冷：==圣约公式==的完成（{{启21:3}}）。++神要与人同住++。")])+'</div>')
     b.append('<h2 id="i6">🎨 颜色与标记（全站统一）</h2>'+tbl(["标记","写法与意义"],[
-        ('<b class="key">金色粗体 + 底纹</b>',"重点：必须抓住的核心句"),
-        ('<span class="hard">珊瑚红 + 波浪下划线</span>',"难点：历来争议之处（附改革宗解答）"),
-        ('<span class="cov">紫色实线下划线 + 浅底</span>',"圣约神学：应许、约的公式、记号"),
-        ('<span class="term">青色虚线下划线</span>',"术语"),
-        ('<span class="mem">橙色波浪线</span>',"记忆钩：口诀、图像、对照"),
-        ('<span class="app">绿色实线下划线</span>',"应用：当下去做的事"),
-        ('<button type="button" class="vs" data-t="例：“我是阿拉法，我是俄梅戛”。">启1:8</button>',"经文出处：点按弹出和合本修订版经文"),
+        (Raw('<b class="key">金色粗体 + 底纹</b>'),"重点：必须抓住的核心句"),
+        (Raw('<span class="hard">珊瑚红 + 波浪下划线</span>'),"难点：历来争议之处（附改革宗解答）"),
+        (Raw('<span class="cov">紫色实线下划线 + 浅底</span>'),"圣约神学：应许、约的公式、记号"),
+        (Raw('<span class="term">青色虚线下划线</span>'),Raw('术语：核心神学与解经专词（见 <a href="structure.html#t7">核心术语表</a>）')),
+        (Raw('<span class="mem">橙色波浪线</span>'),"记忆钩：口诀、图像、对照"),
+        (Raw('<span class="app">绿色实线下划线</span>'),"应用：当下去做的事"),
+        ("启1:8","经文出处：点按蓝色出处，弹出和合本修订版（RCUV 2010）经文"),
         ("💎 ⚠️ 🧠 📘 🌱 区块","重点 / 难点 / 记忆 / 信条链接 / 应用 五种呼出块"),
         ("📘📗📕","海德堡要理问答 · 比利时信条 · 多特信经（CCI 中译，逐字）"),
         ("📒 / 📙","CCI 其他内容；威斯敏斯特标准（比较用）"),
@@ -127,7 +148,7 @@ def build_history():
     b.append('<h2 id="h2">三、故事线：约翰看见了什么</h2><div class="story">'+"".join(f'<div class="st reveal" style="--i:{i}"><span class="sn">{i+1}</span><span class="sic">{ic}</span><b>{t}</b><small>启 {r}</small><p>{d}</p></div>' for i,(ic,t,d,r) in enumerate(STORY))+'</div>')
     b.append(maps.history_maps())
     b.append(call("mem","七城口诀","~~以士别推，撒非老~~：以弗所、士每拿、别迦摩、推雅推喇、撒狄、非拉铁非、老底嘉——正是邮路顺序。"))
-    b.append('<h2 id="h4">五、七城文化区域特征</h2>'+tbl(["城市","今地","城市特征","宗教/政治环境","书信中的回响"],[(f'{c["ic"]} <b>{c["n"]}</b>',c["today"],c["bg"].split("；")[0],c["bg"].split("；")[1] if "；" in c["bg"] else "",c["promise"]) for c in CH]))
+    b.append('<h2 id="h4">五、七城文化区域特征</h2>'+tbl(["城市","今地","城市特征","宗教/政治环境","书信中的回响"],[(Raw(f'{c["ic"]} <b>{esc(c["n"])}</b>'),c["today"],c["bg"].split("；")[0],c["bg"].split("；")[1] if "；" in c["bg"] else "",c["promise"]) for c in CH]))
     b.append(call("key","一城一钥","每座城的地理与考古，都是书信用词的钥匙：以弗所的灯台与港口淤积、士每拿的冠冕、别迦摩的祭坛与剑权、推雅推喇的公会、撒狄两次被偷袭、非拉铁非的地震与改名、老底嘉的温水、银行与眼药。"))
     b.append('<h3 id="h4b">🏺 考古与文化要点（精炼）</h3>'+tbl(["城市","考古可见","文化特征如何写进书信"],[
         ("以弗所","库雷特斯大道、大剧场、亚底米神庙遗址、多米田神庙平台","「灯台挪去」对照港口淤积与城市兴衰；neokoros 的自豪对照离弃起初的爱"),

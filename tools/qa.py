@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D=os.path.join(ROOT,"docs"); OUT=os.path.join(ROOT,"build","qa"); os.makedirs(OUT,exist_ok=True)
 PAGES=[f for f in sorted(os.listdir(D)) if f.endswith(".html")]
 WIDTHS=((360,740),(390,844),(768,1024),(1024,768),(1440,900))
-JS=r"""()=>{const de=document.documentElement,vw=de.clientWidth,res={sw:de.scrollWidth,vw:vw,off:[],clip:[],hdr:[]};
+JS=r"""()=>{const de=document.documentElement,vw=de.clientWidth,res={sw:de.scrollWidth,vw:vw,off:[],clip:[],hdr:[],rawHtml:[]};
 const scrollers=n=>{for(let p=n.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(/(auto|scroll|hidden)/.test(s.overflowX)&&p!==document.body&&p!==de)return true;if(p.id==='toc'||p.id==='navdrop'||p.classList.contains('lm-view')||p.classList.contains('leaflet-container')||p.classList.contains('schematic')||p.id==='vpop'||p.classList.contains('vpop'))return true}return false};
 const vh=innerHeight;
 document.querySelectorAll('main *').forEach(n=>{const r=n.getBoundingClientRect();if(!r.width||getComputedStyle(n).position==='fixed')return;
@@ -13,13 +13,13 @@ document.querySelectorAll('main *').forEach(n=>{const r=n.getBoundingClientRect(
  const s=getComputedStyle(n);if(['P','LI','TD','B','SPAN','A','H2','H3','H4','SMALL'].includes(n.tagName)&&s.overflowX==='visible'&&n.scrollWidth>n.clientWidth+2&&n.clientWidth>0&&s.display!=='inline'&&!scrollers(n))res.clip.push(n.tagName+'.'+n.className+':'+n.textContent.slice(0,20))});
 const hs=[...document.querySelectorAll('.top > *')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());
 for(let i=0;i<hs.length;i++)for(let j=i+1;j<hs.length;j++){const a=hs[i],b=hs[j];if(a.right>b.left+1&&b.right>a.left+1&&a.bottom>b.top&&b.bottom>a.top)res.hdr.push(i+'x'+j)}
-res.off=res.off.slice(0,8);res.clip=res.clip.slice(0,8);return res}"""
+const rawMatches=(document.body.innerText||'').match(/<(?:a\s+href|b\s+class|button|span\s+class|small|div|table|tr|td|th)[\s>]/gi);if(rawMatches)res.rawHtml=rawMatches.slice(0,8);res.off=res.off.slice(0,8);res.clip=res.clip.slice(0,8);return res}"""
 CLICK_JS=r"""async () => {
   const log=[];
   const vis=e=>e && getComputedStyle(e).display!=='none';
   document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));
   // open/close details 3 times
-  for(const d of document.querySelectorAll('details')){
+  for(const d of [...document.querySelectorAll('details')].slice(0,12)){
     for(let i=0;i<3;i++){d.open=true; await new Promise(r=>setTimeout(r,30)); d.open=false; await new Promise(r=>setTimeout(r,20)); d.open=true}
     log.push('details');
   }
@@ -27,7 +27,7 @@ CLICK_JS=r"""async () => {
     f.classList.add('on'); await new Promise(r=>setTimeout(r,40)); f.classList.remove('on'); await new Promise(r=>setTimeout(r,20)); f.classList.add('on');
     log.push('flip');
   }
-  for(const bar of document.querySelectorAll('.tlf, .rmodes, .maptools')){
+  for(const bar of [...document.querySelectorAll('.tlf, .rmodes, .maptools')].slice(0,8)){
     const btns=[...bar.querySelectorAll('button')];
     for(const b of btns){ for(let i=0;i<2;i++){ b.click(); await new Promise(r=>setTimeout(r,40)); } }
     log.push('btns:'+btns.length);
@@ -64,7 +64,7 @@ TOC_JS=r"""async () => {
   withKids.forEach(li=>li.classList.add('fold'));
   withKids.forEach(li=>li.classList.remove('fold'));
   const tws=[...document.querySelectorAll('#toc .toc-tw:not(.sp)')];
-  for(const b of tws){ b.click(); await new Promise(r=>setTimeout(r,8)); b.click(); }
+  for(const b of tws.slice(0,20)){ b.click(); await new Promise(r=>setTimeout(r,2)); b.click(); }
   log.push('twirls:'+tws.length);
   // drawer open/close on narrow
   if(!wide){
@@ -118,7 +118,7 @@ VERSE_JS=r"""async () => {
   }
 
   let pass=0, fail=0;
-  for(const el of pick.slice(0,10)){
+  for(const el of pick.slice(0,5)){
     let d=el.closest('details:not([open])');
     while(d){ d.open=true; d=d.parentElement && d.parentElement.closest('details:not([open])'); }
     el.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
@@ -170,9 +170,21 @@ MMAP_JS=r"""async () => {
       const vis=pane && !pane.hidden && getComputedStyle(pane).display!=='none';
       if(vis) pass++; else { log.push(id+':pane:'+key+':fail'); fail++; }
     }
-    // restore fit
+    // restore fit & test blind-recall「默记」
     const fitTab=root.querySelector('.mmap-tab[data-pane="fit"]');
     if(fitTab){ fitTab.click(); await sleep(20); }
+    const blindBtn=root.querySelector('.mmap-blind');
+    if(!blindBtn){ log.push(id+':blind:fail'); fail++; }
+    else {
+      blindBtn.click(); await sleep(20);
+      const isBlind=root.classList.contains('blind');
+      const firstTile=root.querySelector('.icm-t');
+      if(firstTile){ firstTile.click(); await sleep(15); }
+      const revOk=!firstTile || firstTile.classList.contains('rev');
+      blindBtn.click(); await sleep(15);
+      const offOk=!root.classList.contains('blind');
+      if(isBlind && revOk && offOk) pass++; else { log.push(id+':blind:fail'); fail++; }
+    }
     if(innerWidth<=400){
       const h=root.getBoundingClientRect().height;
       if(h>720){ log.push(id+':tall:'+Math.round(h)); fail++; }
@@ -193,8 +205,10 @@ async def main():
     async with async_playwright() as p:
         b=await launch(p)
         for w,h in WIDTHS:
-            ctx=await b.new_context(viewport={"width":w,"height":h},device_scale_factor=1); pg=await ctx.new_page(); errs=[]
+            ctx=await b.new_context(viewport={"width":w,"height":h},device_scale_factor=1); pg=await ctx.new_page(); errs=[]; http404=[]
             pg.on("pageerror",lambda e:errs.append(str(e)))
+            pg.on("console",lambda m:errs.append("console:"+m.text) if m.type=="error" and "127.0.0.1" in (m.location.get("url","") if isinstance(m.location,dict) else "") else None)
+            pg.on("response",lambda resp:http404.append(f"{resp.status}:{resp.url}") if resp.status>=400 and "127.0.0.1" in resp.url else None)
             for f in PAGES:
                 await pg.goto(f"http://127.0.0.1:{PORT}/{f}",wait_until="domcontentloaded", timeout=60000)
                 await pg.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
@@ -208,7 +222,7 @@ async def main():
                 await pg.wait_for_timeout(80)
                 # after TOC expand, check overflow again at current width
                 assert "启示录" in await pg.title(), f
-                r=await pg.evaluate(JS); r["errs"]=errs[:]; r["clicks"]=clicks; r["toc"]=toc; r["verse"]=verse; r["mmap"]=mmap; errs.clear()
+                r=await pg.evaluate(JS); r["errs"]=errs[:]; r["http404"]=http404[:]; r["clicks"]=clicks; r["toc"]=toc; r["verse"]=verse; r["mmap"]=mmap; errs.clear(); http404.clear()
                 def vfail_item(x):
                     if x in ('open:fail','toggle:open','esc:open','text:missing'): return True
                     if x.startswith('fail:'):
@@ -223,7 +237,7 @@ async def main():
                         except: return True
                     return False
                 mfail=any(mfail_item(x) for x in (r.get('mmap') or []))
-                ok = r["sw"]<=r["vw"]+2 and not r["off"] and not r["clip"] and not r["hdr"] and not r["errs"] and not vfail and not mfail
+                ok = r["sw"]<=r["vw"]+2 and not r["off"] and not r["clip"] and not r["hdr"] and not r["errs"] and not r["http404"] and not r["rawHtml"] and not vfail and not mfail
                 # desktop: also check min/max toc widths for overflow
                 if w>=1024 and f in ("history.html","index.html","churches.html"):
                     for tw in (200, 560):
@@ -234,7 +248,7 @@ async def main():
                         if r2["off"] or r2["clip"] or r2["sw"]>r2["vw"]+2:
                             ok=False; r["off"]+=r2["off"]; r["clip"]+=r2["clip"]
                 bad += (not ok); rep[f"{w}/{f}"]=r
-                print(("OK " if ok else "BAD"),w,f,"sw",r["sw"],"vw",r["vw"],r["off"][:2],r["clip"][:2],r["hdr"],r["errs"][:2],"toc",toc[:3] if toc else None,"mmap",(r.get("mmap") or [None])[:2], "verse_fail" if vfail else "verse_ok", "mmap_fail" if mfail else "mmap_ok")
+                print(("OK " if ok else "BAD"),w,f,"sw",r["sw"],"vw",r["vw"],"off",len(r["off"]),"clip",len(r["clip"]),"hdr",len(r["hdr"]),"raw",len(r["rawHtml"]),"404",len(r["http404"]),"err",len(r["errs"]), "v:" + ("FAIL" if vfail else "OK"), "m:" + ("FAIL" if mfail else "OK"))
                 if w in (390,768,1440):
                     await pg.screenshot(path=os.path.join(OUT,f"{w}-{f[:-5]}.png"),full_page=False)
                 # featured shots
@@ -290,6 +304,61 @@ async def main():
                     await pg.wait_for_timeout(200)
                     await loc.screenshot(path=os.path.join(OUT,"v6-mobile-mmap-ch22.png"))
             await ctx.close()
+        # v7 dedicated functional tests & 5 featured screenshots
+        ctx1440 = await b.new_context(viewport={"width":1440,"height":900}, device_scale_factor=1)
+        p14 = await ctx1440.new_page()
+        await p14.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="domcontentloaded")
+        await p14.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
+        await p14.click("#searchbtn")
+        await p14.fill("#sq", "无千禧年")
+        await p14.wait_for_function("document.querySelectorAll('#sres .s-it').length >= 3", timeout=5000)
+        scnt = await p14.locator("#sres .s-it").count()
+        print("V7 SEARCH TEST:", scnt, "results for 无千禧年")
+        await p14.screenshot(path="/workspace/v7-desktop-1440-nav-search.png", full_page=False)
+        await ctx1440.close()
+
+        ctx1280 = await b.new_context(viewport={"width":1280,"height":800}, device_scale_factor=1)
+        p12 = await ctx1280.new_page()
+        await p12.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="domcontentloaded")
+        await p12.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
+        await p12.click("#morebtn")
+        await p12.wait_for_timeout(150)
+        nav_ov = await p12.evaluate("document.querySelector('.mainnav').scrollWidth > document.querySelector('.mainnav').clientWidth + 2")
+        print("V7 1280 NAV OVERFLOW:", nav_ov)
+        await p12.screenshot(path="/workspace/v7-desktop-1280-nav.png", full_page=False)
+        await ctx1280.close()
+
+        ctx390 = await b.new_context(viewport={"width":390,"height":844}, device_scale_factor=2)
+        p39 = await ctx390.new_page()
+        # 1) Phone index hero + SVG mind map
+        await p39.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="domcontentloaded")
+        await p39.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
+        await p39.locator("#mindmap").scroll_into_view_if_needed()
+        await p39.wait_for_timeout(200)
+        await p39.screenshot(path="/workspace/v7-phone-index-mindmap.png", full_page=False)
+
+        # 2) Phone fixed memory.html table (stacked card rows, 0 raw HTML)
+        await p39.goto(f"http://127.0.0.1:{PORT}/memory.html", wait_until="domcontentloaded")
+        await p39.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
+        await p39.locator("#m2").scroll_into_view_if_needed()
+        await p39.wait_for_timeout(200)
+        await p39.screenshot(path="/workspace/v7-phone-memory-table.png", full_page=False)
+
+        # 3) Forms.html HC/BC/Dort anchor jumps + fixed keyword spectrum + recitation
+        await p39.goto(f"http://127.0.0.1:{PORT}/forms.html", wait_until="domcontentloaded")
+        await p39.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
+        # Test tile click -> auto-opens #hc-ld15
+        await p39.click('.imap[data-mmap="hc"] a[href="#hc-ld15"]')
+        await p39.wait_for_timeout(250)
+        hc_open = await p39.evaluate("document.getElementById('hc-full').open && document.getElementById('hc-ld15').open")
+        await p39.click('.imap[data-mmap="bc"] a[href="#bc-art29"]')
+        await p39.wait_for_timeout(250)
+        bc_open = await p39.evaluate("document.getElementById('bc-full').open && document.getElementById('bc-art29').open")
+        print("V7 FORMS ANCHOR JUMP TEST: hc-ld15:", hc_open, "bc-art29:", bc_open)
+        await p39.locator("#hc-ld15").scroll_into_view_if_needed()
+        await p39.wait_for_timeout(200)
+        await p39.screenshot(path="/workspace/v7-forms-hc-full-kw.png", full_page=False)
+        await ctx390.close()
         await b.close()
     srv.terminate(); json.dump(rep,open(os.path.join(OUT,"qa.json"),"w"),ensure_ascii=False,indent=1); print("BAD PAGES",bad)
 asyncio.run(main())

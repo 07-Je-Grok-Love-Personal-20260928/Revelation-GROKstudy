@@ -1,0 +1,59 @@
+{
+  "loadavg": [
+    12.56,
+    18.04,
+    15.89
+  ],
+  "desktop_1440": {
+    "index.html": {
+      "fcp_ms": 0,
+      "dcl_ms": 309,
+      "fps": 61,
+      "tbt_ms": 0,
+      "long_tasks": 0,
+      "load_ms": 327.3
+    },
+    "forms.html": {
+      "fcp_ms": 0,
+      "dcl_ms": 141,
+      "fps": 61,
+      "tbt_ms": 0,
+      "long_tasks": 0,
+      "load_ms": 153.8
+    },
+    "victory.html": {
+      "fcp_ms": 0,
+      "dcl_ms": 167,
+      "fps": 62,
+      "tbt_ms": 0,
+      "long_tasks": 0,
+      "load_ms": 184.3
+    }
+  },
+  "mobile_390": {
+    "index.html": {
+      "fcp_ms": 0,
+      "dcl_ms": 374,
+      "fps": 61,
+      "tbt_ms": 0,
+      "long_tasks": 0,
+      "load_ms": 388.4
+    },
+    "forms.html": {
+      "fcp_ms": 176,
+      "dcl_ms": 184,
+      "fps": 61,
+      "tbt_ms": 0,
+      "long_tasks": 0,
+      "load_ms": 194.3
+    },
+    "memory.html": {
+      "fcp_ms": 0,
+      "dcl_ms": 136,
+      "fps": 60,
+      "tbt_ms": 0,
+      "long_tasks": 0,
+      "load_ms": 149.6
+    }
+  }
+}

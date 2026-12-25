@@ -62,6 +62,7 @@ def forms():
     b.append('<div><h4>📗 比利时信条 37：审判的全景</h4>'+cq(("bc",37))+'</div><div><h4>📘 海德堡 52：审判是安慰</h4>'+cq(("hc",52))+'</div><div><h4>📕 多特 第五项 9：确据</h4>'+cq(("dort",5,9))+'</div></div>')
     b.append('<h3 id="f4b">🎙️ 背诵：海德堡要理问答第1问与第52问</h3>'+hcrecite(1)+hcrecite(52))
     b.append('<h2 id="f5">五、与威斯敏斯特标准的比较</h2>'+tbl(["主题","三项联合信条（欧陆）","威斯敏斯特标准（英美）"],[("年代","1561–1619","1643–1648"),("圣约结构","在洗礼、儿女、拣选中运用圣约语言；未单列「行为之约」","WCF 7 明确区分行为之约与恩典之约"),("风格","海德堡：个人、敬拜性","系统、精确、逻辑性强"),("安息日","HC 103：敬拜与安息的属灵意义","WCF 21：主日为基督徒的安息日"),("末世","BC 37 一条完整而带安慰","WCF 32–33 两章，较详细（死后、复活、审判）"),("敌基督","没有条文","WCF 25.6（原版）有条文"),("采用教会","URCNA、CanRC、HRC、PRC 等","OPC、PCA 等")])+'<p class="note">两者在教义实质上一致，差异主要在表述侧重与历史处境。</p>'+wq('wcf',33,3))
+    b.append(tfu_fulltext())
     return "".join(b)
 def hcrecite(n):
     q=HCQ[n]; ans=strip(q['answer']); qq=strip(q['question'])
@@ -70,3 +71,73 @@ def hcrecite(n):
     return (f'<article class="recite hc glass" id="r-hc{n}"><header><span class="ric">📘</span><h4>第{n}问：{esc(qq)}</h4><a href="{q["url"]}" target="_blank" rel="noopener">CCI 原文 ↗</a></header>'
             '<div class="rmodes" role="group" aria-label="背诵模式"><button class="on" data-m="read">📖 阅读</button><button data-m="hint">🔤 首字提示</button><button data-m="hide">🙈 遮盖</button><button data-m="big">🔠 大字</button><button class="tts" data-m="tts">🔊 朗读</button></div>'
             f'<div class="rbody">{body}</div></article>')
+
+def _rlines(txt):
+    segs = [x.strip() for x in re.split(r'(?<=[。；！？])', txt) if x.strip()]
+    return "".join(f'<p class="rl"><span class="rn">{i+1}</span><span class="rt">{esc(x)}</span></p>' for i, x in enumerate(segs))
+
+def _rmodes():
+    return '<div class="rmodes" role="group" aria-label="背诵模式"><button type="button" class="on" data-m="read">📖 阅读</button><button type="button" data-m="hint">🔤 首字提示</button><button type="button" data-m="hide">🙈 遮盖</button><button type="button" data-m="big">🔠 大字</button><button type="button" class="tts" data-m="tts">🔊 朗读</button></div>'
+
+def tfu_fulltext():
+    out = ['<h2 id="f6">六、三项联合信条全文与五模式背诵（CCI 逐字）</h2>',
+           '<p class="note">以下《比利时信条》（37 条）、《海德堡要理问答》（52 主日 / 129 问）与《多特信经》（五项教义，63 条）全文逐字取自 ccifellowship.org《敬拜手册》，点按上方图标记忆地图任意图块可自动展开并跳转至对应条目。每条均支持阅读 / 首字提示 / 遮盖 / 大字 / 朗读五种背诵模式。</p>']
+
+    # 1) Belgic Confession (37 articles)
+    bc_items = []
+    for a in _J["bc"]["articles"]:
+        n = a["number"]
+        body = strip(a["text"]).split("\n\n- ")[0].strip()
+        paras = [p.strip() for p in body.split("\n\n") if p.strip()]
+        rbody = "".join(_rlines(p) for p in paras)
+        bc_items.append(
+            f'<details class="tfu-item" id="bc-art{n}"><summary>📗 {esc(a["title"])}</summary>'
+            f'<article class="recite bc glass" id="r-bc{n}" data-tfu="bc">'
+            f'<header><span class="ric">📗</span><h4>{esc(a["title"])}</h4><a href="{a["url"]}" target="_blank" rel="noopener">CCI 原文 ↗</a></header>'
+            f'{_rmodes()}<div class="rbody">{rbody}</div></article></details>'
+        )
+    out.append(f'<h3 id="f6-bc">📗 比利时信条（37 条全文）</h3><details class="tfu-book glass" id="bc-full"><summary>📖 展开《比利时信条》全部 37 条（CCI 逐字 · 含五模式背诵）</summary><div class="tfu-list">{"".join(bc_items)}</div></details>')
+
+    # 2) Heidelberg Catechism (52 Lord's Days / 129 Q&A)
+    hc_items = []
+    for ld in _J["hc"]["lordsdays"]:
+        num = ld["number"]
+        qs = ld["questions"]
+        qnums = f'第{qs[0]["q"]}–{qs[-1]["q"]}问' if len(qs) > 1 else f'第{qs[0]["q"]}问'
+        rparts = []
+        for q in qs:
+            qq = strip(q["question"]).strip()
+            aa = strip(q["answer"]).strip()
+            rparts.append(f'<p class="rl rq"><span class="rn">问{q["q"]}</span><span class="rt">{esc(qq)}</span></p>')
+            rparts.append(_rlines(aa))
+        hc_items.append(
+            f'<details class="tfu-item" id="hc-ld{num}"><summary>📘 主日 {num}（{qnums}）</summary>'
+            f'<article class="recite hc glass" id="r-hcld{num}" data-tfu="hc">'
+            f'<header><span class="ric">📘</span><h4>海德堡要理问答 · 主日 {num}（{qnums}）</h4><a href="{ld["url"]}" target="_blank" rel="noopener">CCI 原文 ↗</a></header>'
+            f'{_rmodes()}<div class="rbody">{"".join(rparts)}</div></article></details>'
+        )
+    out.append(f'<h3 id="f6-hc">📘 海德堡要理问答（52 主日 · 129 问全文）</h3><details class="tfu-book glass" id="hc-full"><summary>📖 展开《海德堡要理问答》全部 52 主日 / 129 问（CCI 逐字 · 含五模式背诵）</summary><div class="tfu-list">{"".join(hc_items)}</div></details>')
+
+    # 3) Canons of Dort (4 sections = 5 Heads of Doctrine)
+    hkeys = ["h1", "h2", "h34", "h5"]
+    dt_heads = []
+    for idx, h in enumerate(_J["cd"]["heads"]):
+        hk = hkeys[idx]
+        arts_html = []
+        for a in h["articles"]:
+            an = a["number"]
+            body = strip(a["text"]).split("\n\n- ")[0].strip()
+            paras = [p.strip() for p in body.split("\n\n") if p.strip()]
+            rbody = "".join(_rlines(p) for p in paras)
+            arts_html.append(
+                f'<details class="tfu-item" id="dort-{hk}-a{an}"><summary>📕 {esc(a["title"])}</summary>'
+                f'<article class="recite dt glass" id="r-dort-{hk}-{an}" data-tfu="dt">'
+                f'<header><span class="ric">📕</span><h4>{esc(h["title"])} · {esc(a["title"])}</h4><a href="{a["url"]}" target="_blank" rel="noopener">CCI 原文 ↗</a></header>'
+                f'{_rmodes()}<div class="rbody">{rbody}</div></article></details>'
+            )
+        dt_heads.append(
+            f'<details class="tfu-head glass" id="dort-{hk}"><summary>📕 {esc(h["title"])}（共 {len(h["articles"])} 条）</summary>'
+            f'<div class="tfu-list">{"".join(arts_html)}</div></details>'
+        )
+    out.append(f'<h3 id="f6-dt">📕 多特信经（五项教义 · 63 条全文）</h3><details class="tfu-book glass" id="dort-full"><summary>📖 展开《多特信经》五项教义全文（CCI 逐字 · 含五模式背诵）</summary><div class="tfu-list">{"".join(dt_heads)}</div></details>')
+    return "".join(out)

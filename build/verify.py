@@ -50,11 +50,13 @@ for p in pages:
             else: res["fail"].append((fn, "LOCAL", t[:50]))
             if lt and n in lt: res["cci_live_ok"] += 1
             else: res["fail"].append((fn, "LIVE", url, t[:50]))
-    for m in re.finditer(r'(?s)<article class="recite[^"]*" id="r-(\w+)".*?<a href="([^"]+)".*?<div class="rbody">(.*?)</div>', h):
-        k, url, body = m.groups(); txt = "".join(H.unescape(x) for x in re.findall(r'<span class="rt">(.*?)</span>', body))
+    for m in re.finditer(r'(?s)<article class="recite[^"]*" id="r-([\w-]+)".*?<a href="([^"]+)".*?<div class="rbody">(.*?)</div>', h):
+        k, url, body = m.groups()
+        rts = [H.unescape(x) for x in re.findall(r'<span class="rt">(.*?)</span>', body)]
         lt = fetch(url)
-        if lt and norm(txt) in lt and norm(txt) in LOCAL: res["creed_ok"] += 1
-        else: res["fail"].append((fn, "CREED", k))
+        ok_all = bool(lt) and all(norm(x) in lt and norm(x) in LOCAL for x in rts if norm(x))
+        if ok_all: res["creed_ok"] += 1
+        else: res["fail"].append((fn, "CREED", k, url))
 json.dump(live, open(cache_f, "w"), ensure_ascii=False)
 # ③ prose quote audit
 cuv = ""
@@ -81,7 +83,7 @@ CC = nq(LOCAL); WW = nq(WT)
 unk = []; total = 0
 for p in pages:
     h = open(p, encoding="utf-8").read(); fn = os.path.basename(p)
-    h = re.sub(r'(?s)<blockquote class="cci.*?</blockquote>|<figure class="kv.*?</figure>|<div class="rbody">.*?</div>|<script.*?</script>|<svg.*?</svg>', '', h)
+    h = re.sub(r'(?s)<blockquote class="cci.*?</blockquote>|<figure class="kv.*?</figure>|<div class="rbody">.*?</div>|<div class="ch-verses">.*?</div>|<script.*?</script>|<svg.*?</svg>', '', h)
     h = re.sub(r'data-t="[^"]*"', '', h); txt = H.unescape(strip_tags(h))
     for q in re.findall(r'“([^”]{2,200})”', txt) + [x for x in re.findall(r'「([^」]{2,200})」', txt)]:
         total += 1; n = nq(q)
@@ -96,7 +98,7 @@ for u in unk: print("  ", u)
 stats = [["CCI 引文块（海德堡/比利时/多特）", f'{res["cci_blocks"]} 块 / {res["cci_paras"]} 段'],
          ["与 ccifellowship.org 现场页面逐字比对", f'{res["cci_live_ok"]}/{res["cci_paras"]} 通过（{time.strftime("%Y-%m-%d")} 构建时抓取）'],
          ["与本地抓取 JSON 逐字比对", f'{res["cci_local_ok"]}/{res["cci_paras"]} 通过'],
-         ["背诵版全文（三大信经 + 海德堡第1、52问）", f'{res["creed_ok"]}/5 与 CCI 页面逐字一致'],
+         ["背诵版全文（三大信经 + 三项联合信条全部条目）", f'{res["creed_ok"]} 篇全部与 CCI 现场页面逐字一致'],
          ["CCI 其他内容节录（《我属于》、疑难解答、导言）", f'{res["cx_ok"]}/{res["cx_paras"]} 段与抓取语料及现场页面一致'],
          ["威斯敏斯特引文（RTF-USA 数据）", f'{res["ws_ok"]}/{res["ws_paras"]} 通过'],
          ["正文引号片段核对（和合本修订版或和合本/CCI/威斯敏斯特）", f'{total} 处引号；≥7 字且未匹配：{len(unk)} 处（多为术语或意译，已人工复核）'],

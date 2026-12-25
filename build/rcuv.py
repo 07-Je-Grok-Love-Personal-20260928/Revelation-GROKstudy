@@ -51,6 +51,12 @@ def verses(ref):
 CAP = 40
 def build_json(site, out_stats):
     need = {}; heads = set(); miss = []; omit = []; tot = 0
+    # Always pack ALL 22 chapters (all 405 verses) of Revelation in RCUV 2010
+    for c in range(1, 23):
+        d_rev = chapter('REV', c)
+        heads.add(('REV', c))
+        for v in d_rev:
+            need.setdefault('REV', set()).add((c, v))
     for code, c1, v1, c2, v2 in vref.REFS:
         if v1 == 0:
             for c in range(c1, c2+1): heads.add((code, c))
@@ -92,3 +98,24 @@ def build_json(site, out_stats):
     json.dump(st, open(out_stats, 'w'), ensure_ascii=False, indent=0)
     print(f"RCUV: {st['refs']} refs ({st['unique_refs']} unique) · verses needed {tot}, embedded {emb}, missing {len(miss)} · {len(out)} books · {sz//1024} KB")
     return st
+
+def chapter_html(c):
+    """返回启示录第 c 章全章经文折叠块（和合本修订版 2010，离线内嵌）。"""
+    import html as H
+    d = chapter('REV', c)
+    assert d, f"Missing REV chapter {c}"
+    parts = []
+    for v in sorted(d):
+        txt, hs, _, _ = d[v]
+        for h in hs:
+            parts.append(f'<h5 class="ch-vh">{H.escape(h)}</h5>')
+        clean = txt.replace('{', '').replace('}', '')
+        parts.append(f'<span class="ch-v"><sup class="vn">{v}</sup>{H.escape(clean)}</span>')
+    n = len(d)
+    return (
+        f'<details class="ch-text glass" id="ch{c}-txt">'
+        f'<summary>📖 本章经文（启示录第{c}章 · 和合本修订版 2010 · 共 {n} 节）</summary>'
+        f'<div class="ch-verses">{"".join(parts)}</div>'
+        f'<p class="ch-vsrc">译本：中文和合本修订版（RCUV 2010，简体），数据取自 bible.fhl.net，离线内嵌。</p>'
+        f'</details>'
+    )

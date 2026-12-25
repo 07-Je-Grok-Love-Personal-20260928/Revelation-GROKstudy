@@ -502,3 +502,147 @@ tr.ote.hid{display:none}
   .mmap-tab{padding:3px 5px;font-size:11px;line-height:1.2;white-space:nowrap;flex:1 1 0;min-width:0;text-align:center}
 }
 .icm-fit .icm-t small,a.icm-fit-t small{word-break:keep-all;overflow-wrap:break-word}
+
+/* ===== v7.0.0 优化与新增组件（0 backdrop-filter） ===== */
+/* 桌面顶部导航：8 主项 + 「更多 ▾」下拉，1280/1440px 无需隐藏横滚 */
+.mainnav{overflow:visible;flex-wrap:nowrap;align-items:center}
+.mainnav>a{padding:6px 8px;font-size:13.5px}
+.nav-more{position:relative;flex:none}
+.nav-more-btn{appearance:none;border:1px solid var(--line);background:var(--glass);color:var(--mut);padding:5px 10px;border-radius:10px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.nav-more-btn:hover,.nav-more-btn.on{color:var(--fg);background:var(--glass2);border-color:var(--gold)}
+.nav-more-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;z-index:65;min-width:190px;padding:6px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--sh);flex-direction:column;gap:2px}
+.nav-more-menu.open{display:flex}
+.nav-more-menu a{padding:7px 10px;border-radius:9px;font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.nav-more-menu a:hover,.nav-more-menu a.on{background:var(--glass2);color:var(--fg);text-decoration:none}
+@media (max-width:1180px){.mainnav>a{padding:5px 6px;font-size:12.5px}.nav-more-btn{padding:4px 8px;font-size:12.5px}}
+@media (max-width:1100px){.mainnav{display:none}#navbtn{display:grid;margin-left:auto}}
+
+/* 全站搜索弹窗 */
+.sbox{position:fixed;inset:0;z-index:80;background:rgba(4,7,18,.68);display:grid;place-items:start center;padding:min(10vh,72px) 12px 20px}
+.sbox[hidden]{display:none}
+.sbox-in{width:min(680px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--bg2);padding:14px;box-shadow:var(--sh);border-radius:18px}
+.sbox-h{display:flex;gap:8px;align-items:center}
+#sq{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:15.5px}
+#sq:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.sbox-meta{font-size:12.5px;color:var(--mut);margin:8px 2px 6px}
+.sbox-res{overflow-y:auto;display:grid;gap:6px;padding-right:2px}
+.s-it{display:block;padding:10px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--fg);text-decoration:none}
+.s-it:hover{border-color:var(--gold);background:var(--glass2);text-decoration:none}
+.s-it b{display:block;font-size:15px;color:var(--fg)}
+.s-it p{margin:4px 0 0;font-size:13.5px;color:var(--mut);line-height:1.5}
+.s-pg{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold);margin-bottom:4px}
+.s-it mark{background:rgba(255,200,87,.35);color:var(--fg);padding:0 2px;border-radius:3px}
+.s-empty{color:var(--mut);font-size:14px;text-align:center;padding:18px 8px}
+
+/* 页底颜色与标记说明 */
+.src-leg{margin-bottom:8px}
+.src-leg .markleg{display:flex;flex-wrap:wrap;gap:6px 12px;padding:10px 4px 4px;font-size:13.5px}
+
+/* 手机端 (<=480px) 主容器紧贴全宽，去除多余留白 */
+@media (max-width:480px){
+  main{padding:0 3px 32px}
+  .hero{border-radius:16px;margin:8px 2px 10px;padding:18px 14px}
+  .imap{padding:8px 2px 10px;border-radius:12px}
+  .card{padding:12px 12px}
+}
+
+/* 移动端表格优化：普通数据表 <=600px 卡片化堆叠；宽对照表保留横滚 + 提示与渐隐 */
+.tbl-cue{display:none;font-size:12px;color:var(--mut);text-align:right;margin:0 0 4px}
+@media (max-width:600px){
+  .tbl-wide{position:relative}
+  .tbl-wide .tbl-cue{display:block}
+  .tbl-wide::after{content:"";position:sticky;right:0;top:0;bottom:0;width:24px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--bg))}
+  .tbl-stack{overflow-x:visible}
+  .tbl-stack table,.tbl-stack tbody,.tbl-stack tr,.tbl-stack td{display:block;width:100%;min-width:0}
+  .tbl-stack thead{display:none}
+  .tbl-stack tr{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+  .tbl-stack td{border:0;padding:4px 0;display:flex;gap:8px;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;font-size:14.5px}
+  .tbl-stack td::before{content:attr(data-label);flex:0 0 auto;min-width:64px;font-size:12px;font-weight:700;color:var(--gold)}
+  .tbl-stack td[data-label=""]::before{display:none}
+}
+
+/* 全章经文折叠块 + 逐段注释 + 圣约神学专段 */
+.ch-text{margin:10px 0 14px;padding:10px 14px;border-left:4px solid var(--blue)}
+.ch-text summary{cursor:pointer;font-weight:700;color:var(--fg);font-size:15px}
+.ch-verses{margin-top:10px;font-family:var(--fs);font-size:16px;line-height:1.9;color:var(--fg)}
+.ch-vh{margin:12px 0 4px;font-family:var(--f);font-size:14px;color:var(--gold)}
+.ch-v{margin-right:4px}
+.ch-v .vn{color:var(--blue);font-family:var(--f);font-size:.74em;font-weight:700;margin-right:3px;vertical-align:super}
+.ch-vsrc{margin:10px 0 0;font-size:12px;color:var(--mut)}
+.parcomm{border-top:4px solid var(--blue);margin:12px 0}
+.pc-list{display:grid;gap:10px;margin-top:6px}
+.pc-it{padding:8px 12px;border-radius:12px;background:var(--glass2);border-left:3px solid var(--blue)}
+.pc-it b{display:block;color:var(--gold);font-size:14.5px;margin-bottom:3px}
+.pc-it p{margin:0;font-size:15px}
+.covcard{border-top:4px solid var(--cov);margin:12px 0}
+
+/* 三项联合信条全文折叠与五模式背诵 */
+.tfu-book{margin:10px 0 18px;padding:12px 14px;border-left:4px solid var(--gold)}
+.tfu-book>summary{cursor:pointer;font-weight:800;font-size:16px;color:var(--fg)}
+.tfu-list{display:grid;gap:8px;margin-top:10px}
+.tfu-head{padding:10px 12px;border-left:3px solid var(--coral)}
+.tfu-head>summary{cursor:pointer;font-weight:700;font-size:15px}
+.tfu-item{padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--glass);content-visibility:auto;contain-intrinsic-size:auto 48px}
+.tfu-item>summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--fg)}
+.tfu-item .recite{margin:10px 0 2px}
+.rl.rq .rn{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);padding:1px 6px;border-radius:6px;font-weight:800;white-space:nowrap;flex:none}
+.rl.rq .rt{font-weight:700;color:var(--fg)}
+
+/* 图标记忆地图「默记」模式 */
+.mmap-blind,.mmap-revall{appearance:none;border:1px solid color-mix(in srgb,var(--cov) 45%,var(--line));background:color-mix(in srgb,var(--cov) 14%,var(--bg));color:var(--fg);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;line-height:1.3;cursor:pointer;white-space:nowrap}
+.mmap-blind.on{background:color-mix(in srgb,var(--coral) 25%,var(--bg));border-color:var(--coral);font-weight:700}
+.imap.blind .icm-t small,.imap.blind .mmap-kw span{opacity:0;transition:opacity .2s}
+.imap.blind .icm-t:not(.rev)::after{content:"?";position:absolute;bottom:4px;font-size:10px;font-weight:800;color:var(--mut);opacity:.75}
+.imap.blind .icm-t.rev small,.imap.blind .mmap-kw.rev span{opacity:1}
+.imap.blind .icm-t.rev{box-shadow:0 0 0 2px var(--green)}
+@media (max-width:800px){
+  .mmap-tabs{flex-wrap:wrap}
+  .mmap-blind,.mmap-revall{padding:3px 7px;font-size:11px}
+}
+
+/* 交互式径向 SVG 思维导图 (#mindmap) */
+.mm-wrap{padding:14px;margin:14px 0}
+.mm-hint{margin:0 0 8px;font-size:13.5px;color:var(--mut)}
+.mm-svg{width:100%;height:auto;display:block;max-height:540px}
+.mm-svg text{font-family:var(--f);pointer-events:none}
+.mm-sec{cursor:pointer;transition:transform .2s}
+.mm-sec:hover rect,.mm-sec.on rect{stroke-width:4;filter:drop-shadow(0 0 8px rgba(255,200,87,.35))}
+.mm-ch rect{transition:fill .2s,stroke-width .2s}
+.mm-ch:hover rect{stroke-width:3;fill:var(--glass2)}
+.mm-edge.hi,.mm-subedge.hi{opacity:1!important;stroke-width:3.5}
+.mm-panels{margin-top:12px}
+.mm-panel{display:none;padding:12px 14px;border-radius:14px;background:var(--glass2);border-left:4px solid var(--gc)}
+.mm-panel.on{display:block}
+.mm-ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.mm-ph b{font-size:16px;color:var(--fg)}
+.mm-go{font-size:13px;font-weight:700;color:var(--gold)}
+.mm-core{margin:0 0 10px;font-size:14.5px}
+.mm-pills{display:flex;flex-wrap:wrap;gap:6px}
+.mm-pill{display:inline-flex;align-items:baseline;gap:5px;padding:5px 10px;border-radius:999px;background:var(--bg2);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));color:var(--fg);font-size:13px}
+.mm-pill small{color:var(--mut);font-size:11.5px}
+.mm-pill:hover{border-color:var(--gold);text-decoration:none}
+
+/* 核心术语表 (Glossary) */
+.gtools{display:grid;gap:8px;margin:10px 0 14px}
+#glossq{width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--fg);font:inherit;font-size:14.5px}
+.gfilters{display:flex;flex-wrap:wrap;gap:6px}
+.gf{appearance:none;border:1px solid var(--line);background:var(--glass);color:var(--mut);padding:4px 10px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.gf.on,.gf:hover{color:var(--fg);background:color-mix(in srgb,var(--gold) 20%,transparent);border-color:var(--gold)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.gterm{padding:12px 14px;border-top:3px solid var(--term)}
+.gterm.hid{display:none}
+.gterm header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:4px}
+.gterm header b{font-size:15.5px;color:var(--fg)}
+.gterm header small{font-size:12px;color:var(--mut)}
+.gtag{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--term) 16%,transparent);color:var(--term)}
+.gterm p{margin:4px 0 0;font-size:14px;line-height:1.65}
+
+/* 自测题库分类 + 22 天通读计划直达链接 */
+.qz-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.qcat{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--mut);padding:4px 10px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer}
+.qcat.on,.qcat:hover{color:var(--fg);background:color-mix(in srgb,var(--gold) 20%,transparent);border-color:var(--gold);font-weight:700}
+.pd{display:flex;flex-direction:column;gap:4px}
+.pd-chk{display:flex;align-items:center;gap:6px;cursor:pointer}
+.pd-t{font-size:13.5px;color:var(--mut)}
+.pd-links{display:flex;gap:8px;margin-top:2px;font-size:12.5px}
+.pd-links a{padding:2px 7px;border-radius:8px;background:var(--glass2);color:var(--blue)}

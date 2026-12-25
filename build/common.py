@@ -2,7 +2,7 @@
 import json, re, html as H
 from bible import verses
 CCI = "/workspace/cci"
-VER = "v6.0.0"; DATE = "2026-11-29"; ASSET_V = "20261129v6"
+VER = "v7.0.0"; DATE = "2026-12-25"; ASSET_V = "20261225v7"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -131,6 +131,12 @@ def number_headings(body, pageno):
         return f'<h{lv}{attrs}><span class="hn">{num}</span> {inner2}</h{lv}>'
     return _HEAD_RE.sub(repl, body), heads
 
+def _toc_short(text, lv):
+    t = re.sub(r'^启示录\s*(?=第\d+章)', '', text)
+    if lv == 3 and len(t) > 22:
+        t = re.sub(r'（[^）]{4,}）$', '', t).strip()
+    return t
+
 def site_toc(pages, current_fn):
     out = ['<nav class="toc-tree" id="toctree"><ol class="toc-l1">']
     for p in pages:
@@ -164,7 +170,7 @@ def site_toc(pages, current_fn):
                     out.append('<ol class="toc-l3">')
                     for hid, num, text in it['kids']:
                         out.append(f'<li class="toc-n t3" data-k="{k2}-{hid}"><div class="toc-row"><span class="toc-tw sp"></span>'
-                                   f'<a href="{fn}#{hid}"><span class="tn">{num}</span> {esc(text)}</a></div></li>')
+                                   f'<a href="{fn}#{hid}"><span class="tn">{num}</span> {esc(_toc_short(text, 3))}</a></div></li>')
                     out.append('</ol>')
                 out.append('</li>')
             out.append('</ol>')
@@ -194,7 +200,7 @@ PAGE_SRC = {
   "churches.html": ["七城考古与文化特征据公开遗址说明与书信本文整理，路线为示意。"],
   "videos.html": ["嵌入视频均来自已核实的官方频道（YouTube oEmbed + 页面 playableInEmbed: true，2026-11-14 核对）。封面为官方缩略图并本地保存；仅在点击后加载 youtube-nocookie，不自动播放。圣经工程不是认信改革宗；史普罗部分讲座偏向早期写作说 / 部分过去派，各则有对照说明。未能核实圣经工程官方哔哩哔哩镜像，故不嵌入第三方搬运；可在 bibleproject.com/zh-hans 观看官方中文。"],
   "creeds.html": ["三大信经背诵版正文逐字取自 ccifellowship.org《敬拜手册·普世信经》。只按句号/分号分行以便背诵，不改标点与字词；亚他那修信经保留原文编号。"],
-  "forms.html": ["三项联合信条导言与引文逐字取自 ccifellowship.org《敬拜手册》。"],
+  "forms.html": ["三项联合信条导言与全文（比利时 37 条、海德堡 52 主日 129 问、多特五项教义）均逐字取自 ccifellowship.org《敬拜手册》，点按图块可直达对应条目。"],
   "doctrine.html": ["信条对照中的欧陆改革宗引文逐字取自 CCI；威斯敏斯特标准据 RTF-USA 简体译本，仅作比较。"],
   "sources.html": ["校验表由构建时 verify.py 自动生成。","信条中译以外的其他译本措辞可能不同。","年代多为学界近似值；写作年代采晚期说（约 95 年），并列出早期说。","四种解经学派与千禧年观点力求公平陈述；本站立场为欧陆改革宗常见的渐进平行与无千禧年。","地图路线为示意，不代表可复原的精确古道。"],
   "memory.html": ["口诀、翻卡与计划为本站记忆整理，不是教会正式文件。"],
@@ -208,11 +214,26 @@ COMMON_SRC = [
   "图标记忆地图的短标题与图标为本站学习辅助，不是 CCI 原文；五种看法可切换，一屏图块短标题完整不截断。点按图块跳到对应段落。",
 ]
 
+LEGEND_HTML = (
+    '<div class="markleg">'
+    '<span class="key">重点（金色底纹）</span>'
+    '<span class="hard">难点（波浪下划线）</span>'
+    '<span class="cov">圣约（紫色实线）</span>'
+    '<span class="term">术语（青色虚线）</span>'
+    '<span class="mem">记忆钩（橙色波线）</span>'
+    '<span class="app">应用（绿色实线）</span>'
+    '<span class="lg-vr">📖 点按蓝色出处，弹出和合本修订版</span>'
+    '<span class="lg-cci">📘📗📕📒 CCI 逐字引文 · 📙 威斯敏斯特</span>'
+    '<span class="lg-cci">区块：💎重点 ⚠️难点 🧠记忆 📘信条 🌱应用</span>'
+    '</div>'
+)
+
 def srcfoot(fn):
     items = COMMON_SRC + PAGE_SRC.get(fn, [])
     lis = "".join(f"<li>{x}</li>" for x in items)
-    return (f'<section class="srcfoot" id="srcfoot"><details><summary>📚 本页资料与说明</summary>'
-            f'<ul>{lis}</ul></details></section>')
+    return (f'<section class="srcfoot" id="srcfoot">'
+            f'<details class="src-leg"><summary>🎨 颜色与标记说明</summary>{LEGEND_HTML}</details>'
+            f'<details><summary>📚 本页资料与说明</summary><ul>{lis}</ul></details></section>')
 
 def write_all(D):
     import vref
@@ -234,11 +255,39 @@ def write_all(D):
         open(f"{D}/{fn}", "w", encoding="utf-8").write(html)
         print("wrote", fn, len(html)//1024, "KB", len(heads), "heads", "refs", vref.STATS['pages'][fn])
     import vref, rcuv, os
+    # Build lightweight client-side full-site search index (docs/assets/data/search.json)
+    sidx = []
+    for i, fn, title, sub, body, hero_cls, extra_head, heads in built:
+        plain_body = re.sub(r'(?s)<script.*?</script>|<style.*?</style>|<svg.*?</svg>|<div class="ch-verses">.*?</div>|<div class="rbody">.*?</div>', ' ', body)
+        # Split body by heading ids for accurate section snippets
+        parts = re.split(r'(<h[23][^>]*id="[^"]+"[^>]*>.*?</h[23]>)', plain_body, flags=re.S)
+        intro_txt = re.sub(r'<[^>]+>', ' ', parts[0])
+        intro_txt = re.sub(r'\s+', ' ', H.unescape(intro_txt)).strip()[:220]
+        sidx.append({"p": fn, "t": nav_title.get(fn, title), "h": title, "id": "", "s": (sub + " " + intro_txt)[:240]})
+        for k in range(1, len(parts), 2):
+            hm = re.search(r'id="([^"]+)"', parts[k])
+            hid = hm.group(1) if hm else ""
+            htxt = _plain_head(re.sub(r'^<h[23][^>]*>|</h[23]>$', '', parts[k]))
+            seg = re.sub(r'<[^>]+>', ' ', parts[k+1] if k+1 < len(parts) else '')
+            seg = re.sub(r'\s+', ' ', H.unescape(seg)).strip()[:260]
+            if htxt:
+                sidx.append({"p": fn, "t": nav_title.get(fn, title), "h": htxt, "id": hid, "s": seg})
+    os.makedirs(os.path.join(D, "assets", "data"), exist_ok=True)
+    open(os.path.join(D, "assets", "data", "search.json"), "w", encoding="utf-8").write(
+        json.dumps(sidx, ensure_ascii=False, separators=(",", ":"))
+    )
+    print(f"wrote search.json: {len(sidx)} entries")
     st = rcuv.build_json(D, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vstats.json"))
     _PAGES.clear()
 
 def render_page(fn, title, sub, body, hero_cls, extra_head, toc, pageno):
-    nav = "".join(f'<a href="{h}" class="{"on" if h==fn else ""}"><span>{i}</span>{t}</a>' for h, i, t in NAV)
+    nav_all = "".join(f'<a href="{h}" class="{"on" if h==fn else ""}"><span>{i}</span>{t}</a>' for h, i, t in NAV)
+    short_lab = {"bible.html":"圣经·圣约","history.html":"背景·地图","structure.html":"结构·解经","churches.html":"七教会","seals.html":"印与号","conflict.html":"大争战","victory.html":"得胜·新天地"}
+    nav_pri = "".join(f'<a href="{h}" class="{"on" if h==fn else ""}"><span>{i}</span>{short_lab.get(h, t)}</a>' for h, i, t in NAV[:8])
+    nav_more_items = "".join(f'<a href="{h}" class="{"on" if h==fn else ""}"><span>{i}</span>{t}</a>' for h, i, t in NAV[8:])
+    more_on = " on" if any(h == fn for h, _, _ in NAV[8:]) else ""
+    nav = (nav_pri + f'<div class="nav-more"><button type="button" class="nav-more-btn{more_on}" id="morebtn" aria-expanded="false" aria-haspopup="true">更多 ▾</button>'
+           f'<div class="nav-more-menu" id="moremenu">{nav_more_items}</div></div>')
     idx = [h for h, _, _ in NAV].index(fn)
     prv = NAV[idx-1] if idx > 0 else None; nxt = NAV[idx+1] if idx < len(NAV)-1 else None
     pn = '<nav class="pn">' + (f'<a href="{prv[0]}">← {prv[1]} {prv[2]}</a>' if prv else '<span></span>') + (f'<a href="{nxt[0]}">{nxt[1]} {nxt[2]} →</a>' if nxt else '<span></span>') + '</nav>'
@@ -253,7 +302,7 @@ def render_page(fn, title, sub, body, hero_cls, extra_head, toc, pageno):
     sub_e = esc(sub)
     return (
         '<!doctype html><html lang="zh-CN" data-theme="night"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%85%3C/text%3E%3C/svg%3E">'
         f'<title>{h1} · 启示录深读 GROKstudy</title><meta name="description" content="{sub_e}">'
         f'{_BOOT}{_SPEC}{prefetch}'
         f'<link rel="stylesheet" href="assets/style.css?v={ASSET_V}">{head}</head><body>'
@@ -261,9 +310,15 @@ def render_page(fn, title, sub, body, hero_cls, extra_head, toc, pageno):
         '<header class="top"><button id="tocbtn" class="ib" aria-label="目录" title="显示/隐藏目录 (T)">☰</button>'
         '<a class="brand" href="index.html">🌅 启示录<b>深读</b></a>'
         f'<nav class="mainnav">{nav}</nav>'
+        '<button id="searchbtn" class="ib" aria-label="全站搜索" title="全站搜索 (/)">🔍</button>'
         '<button id="navbtn" class="ib" aria-label="页面菜单">▦</button>'
         '<button id="themebtn" class="ib" aria-label="切换主题" title="切换明暗">🌗</button></header>'
-        f'<div class="navdrop" id="navdrop">{nav}</div>'
+        f'<div class="navdrop" id="navdrop">{nav_all}</div>'
+        '<div id="searchbox" class="sbox" hidden role="dialog" aria-modal="true" aria-label="全站搜索">'
+        '<div class="sbox-in glass"><div class="sbox-h"><input id="sq" type="search" placeholder="搜索全站 14 页内容（如：无千禧年、老底嘉、海德堡、666）…" autocomplete="off">'
+        '<button type="button" class="ib sm" id="sx" aria-label="关闭搜索">✕</button></div>'
+        '<div class="sbox-meta" id="smeta">输入关键词即时检索全站标题与正文</div>'
+        '<div class="sbox-res" id="sres"></div></div></div>'
         '<aside id="toc" aria-label="全书目录"><div class="toc-h"><b>📑 全书目录</b>'
         '<input id="tocq" type="search" placeholder="筛选全书目录…" aria-label="筛选目录">'
         '<button class="ib sm" id="tocx" aria-label="收起目录">✕</button></div>'
@@ -273,19 +328,7 @@ def render_page(fn, title, sub, body, hero_cls, extra_head, toc, pageno):
         f'<main id="main"><section class="hero {hero_cls}"><div class="hero-in">'
         f'<p class="eyebrow">启示录 · 欧陆改革宗深读 · {VER}</p>'
         f'<h1><span class="hn">{hn}、</span>{title}</h1><p class="sub">{sub}</p></div></section>'
-        '<div class="legend glass"><div class="markleg">'
-        '<span class="key">重点（金色底纹）</span>'
-        '<span class="hard">难点（波浪下划线）</span>'
-        '<span class="cov">圣约（紫色实线）</span>'
-        '<span class="term">术语（青色虚线）</span>'
-        '<span class="mem">记忆钩（橙色波线）</span>'
-        '<span class="app">应用（绿色实线）</span>'
-        '<span class="lg-vr">📖 点按蓝色出处，弹出和合本修订版</span>'
-        '<span class="lg-cci">📘📗📕📒 CCI 逐字引文</span>'
-        '<span class="lg-cci">📙 威斯敏斯特</span>'
-        '<span class="lg-cci">区块：💎重点 ⚠️难点 🧠记忆 📘信条 🌱应用</span>'
-        '</div></div>'
-        f'{body}{pn}'
+                f'{body}{pn}'
         f'{srcfoot(fn)}'
         f'<footer class="foot glass"><p>启示录深读 · Revelation-{DATE.replace("-","")}-{VER}-GROKstudy · <a href="#srcfoot">本页资料与说明</a></p></footer>'
         '</main><button id="totop" class="fab" aria-label="回到顶部">↑</button>'

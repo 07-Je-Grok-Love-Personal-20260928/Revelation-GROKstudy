@@ -1,4 +1,4 @@
-/* 启示录深读 GROKstudy v6.0.0 */
+/* 启示录深读 GROKstudy v7.0.0 */
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -222,21 +222,59 @@ if(dEl){
     var s=document.createElement('small');s.textContent='— '+d.kv;var b=document.createElement('button');b.className='btn';b.textContent='显示';b.addEventListener('click',function(){row.classList.toggle('rev')});
     row.appendChild(p);row.appendChild(s);row.appendChild(b);cz.appendChild(row);
   });
-  /* quiz */
+  /* quiz (expanded v7 bank: 22 chapters + 7 churches + seals/trumpets/bowls + confessions/views) */
+  var EXTRA_Q=[
+    {c:'church',q:'七教会中，哪两间教会完全没有受到责备（「士非无责」）？',a:'士每拿与非拉铁非',o:['以弗所与士每拿','别迦摩与非拉铁非','撒狄与老底嘉']},
+    {c:'church',q:'七教会中，哪一间教会几乎没有任何称赞，被责备「不冷也不热」？',a:'老底嘉',o:['撒狄','以弗所','推雅推喇']},
+    {c:'church',q:'哪一间教会因「把起初的爱心离弃了」而受责备？',a:'以弗所',o:['士每拿','别迦摩','非拉铁非']},
+    {c:'church',q:'「有撒但座位之处」指的是哪一座城？',a:'别迦摩',o:['推雅推喇','老底嘉','撒狄']},
+    {c:'church',q:'哪一间教会容让自称先知的妇人「耶洗别」教导行淫与吃祭偶像之物？',a:'推雅推喇',o:['别迦摩','以弗所','老底嘉']},
+    {c:'church',q:'「按名你是活的，其实是死的」是基督对哪一间教会的责备？',a:'撒狄',o:['老底嘉','以弗所','士每拿']},
+    {c:'church',q:'给得胜者「赐他生命树的果子吃」（启2:7）是写给哪间教会的应许？',a:'以弗所',o:['士每拿','非拉铁非','老底嘉']},
+    {c:'seven',q:'七印、七号、七碗的审判范围层层递增，口诀是？',a:'印 ¼ · 号 ⅓ · 碗 全',o:['印 ½ · 号 ⅓ · 碗 ¼','印 全 · 号 ⅓ · 碗 ¼','印 ⅓ · 号 ¼ · 碗 全']},
+    {c:'seven',q:'第五印揭开时，约翰在祭坛底下看见了什么？',a:'为神的道被杀之人的灵魂呼求伸冤',o:['四匹马从天冲出','无底坑的蝗虫飞出','七位天使拿着金碗']},
+    {c:'seven',q:'七号与七碗的灾祸（地、海、江河、日头、黑暗等）主要呼应旧约哪一段历史？',a:'出埃及十灾',o:['挪亚洪水','巴别塔变乱口音','士师时代循环']},
+    {c:'seven',q:'第七号吹响（启11:15）时，天上有大声音宣告什么？',a:'世上的国成了我主和主基督的国',o:['大巴比伦倾倒了','天上寂静约有二刻','众水变成血']},
+    {c:'seven',q:'启示录第 16 章第六碗倒在幼发拉底大河，引出哪一场象征性的终末决战？',a:'哈米吉多顿',o:['歌革与玛各','米吉多河谷之役','约沙法谷之战']},
+    {c:'seven',q:'启示录第 6 章四骑士中，骑在灰马上的名叫什么？',a:'死（阴间也随着他）',o:['战争','饥荒','征服']},
+    {c:'conf',q:'欧陆改革宗主流如何理解启示录的结构（Hendriksen）？',a:'七段渐进平行（七次重播直到终局）',o:['完全按时间线从头到尾顺叙','七个历史时代的连续编年','全书已在主后 70 年完全应验']},
+    {c:'conf',q:'无千禧年（Amillennialism）如何理解启示录 20 章的「一千年」？',a:'基督升天到再来的整个福音时代（象征完满时期）',o:['基督再来后在地上字面统治一千年','教会建立世界黄金时期一千年','灾前被提后的七年大灾难']},
+    {c:'conf',q:'《海德堡要理问答》哪一问教导「基督从天降临审判活人死人」带给信徒莫大安慰？',a:'第 52 问',o:['第 1 问','第 28 问','第 80 问']},
+    {c:'conf',q:'《比利时信条》哪一条系统陈述「末日审判」与启示录 20 章白色大宝座呼应？',a:'第 37 条',o:['第 1 条','第 9 条','第 29 条']},
+    {c:'conf',q:'《多特信经》哪一项教义与启示录 7:3、14:12「圣徒的忍耐与蒙保守」直接呼应？',a:'第五项教义（真信徒能持守信仰）',o:['第一项教义（拣选）','第二项教义（基督的死）','第三、四项教义（败坏与归正）']},
+    {c:'conf',q:'三份普世信经中，哪一份明确用「与父同质」驳斥亚流主义？',a:'尼西亚信经',o:['使徒信经','亚他那修信经','迦克墩信经']},
+    {c:'conf',q:'《海德堡要理问答》第 57 问如何教导信徒死后的「居间状态」（参启6:9-11）？',a:'灵魂死后立刻被提到元首基督那里',o:['灵魂在坟墓里沉睡直到末日','灵魂须经炼狱洁净后才进天堂','肉身与灵魂一同在死时立刻复活']}
+  ];
   var kinds=[
     function(d){return{q:d.n+' 的钥字是？',a:d.kw,o:D.map(function(x){return x.kw})}},
     function(d){return{q:'“'+d.kvt.slice(0,40)+(d.kvt.length>40?'……':'')+'” 出自哪一章？',a:d.n,o:D.map(function(x){return x.n})}},
     function(d){return{q:d.n+' 属于哪一段异象？',a:d.place,o:D.map(function(x){return x.place}),p:1}},
     function(d){return{q:'记忆钩“'+d.mn.slice(0,34)+(d.mn.length>34?'……':'')+'”对应哪一章？',a:d.n,o:D.map(function(x){return x.n})}}
   ];
-  var qi=0,sc=0,cur=null,done=false,ord=[];
-  function newQ(){
-    if(!ord.length)ord=shuffle(D);var d=ord.pop();var k=kinds[Math.floor(Math.random()*kinds.length)](d);
-    var opts=shuffle(k.o.filter(function(x,i,a){return x!==k.a&&a.indexOf(x)===i&&!(k.p&&x.slice(0,2)===k.a.slice(0,2))})).slice(0,3);opts.push(k.a);cur=k;done=false;
-    $('#qzn').textContent='第 '+(++qi)+' 题';$('#qzq').textContent=k.q;$('#qzf').textContent='';var o=$('#qzo');o.innerHTML='';
-    shuffle(opts).forEach(function(t){var b=document.createElement('button');b.textContent=t;b.addEventListener('click',function(){if(done)return;done=true;var ok=t===k.a;if(ok)sc++;b.classList.add(ok?'ok':'no');$$('button',o).forEach(function(x){if(x.textContent===k.a)x.classList.add('ok')});$('#qzs').textContent='得分 '+sc+' / '+qi;$('#qzf').textContent=ok?'✅ 正确！':'❌ 正确答案：'+k.a});o.appendChild(b)});
+  var qi=0,sc=0,cur=null,done=false,ord=[],eord=[],qcat='all';
+  function pickQ(){
+    if(qcat==='ch' || (qcat==='all' && Math.random()<0.45)){
+      if(!ord.length)ord=shuffle(D);var d=ord.pop();var k=kinds[Math.floor(Math.random()*kinds.length)](d);
+      var opts=shuffle(k.o.filter(function(x,i,a){return x!==k.a&&a.indexOf(x)===i&&!(k.p&&x.slice(0,2)===k.a.slice(0,2))})).slice(0,3);
+      opts.push(k.a);return{q:k.q,a:k.a,opts:opts};
+    }else{
+      var pool=EXTRA_Q.filter(function(x){return qcat==='all'||x.c===qcat});
+      if(!eord.length)eord=shuffle(pool);
+      var eq=eord.pop();
+      if(!eq){eord=shuffle(pool);eq=eord.pop();}
+      return{q:eq.q,a:eq.a,opts:eq.o.concat([eq.a])};
+    }
   }
-  $('#qznext').addEventListener('click',newQ);$('#qzre').addEventListener('click',function(){qi=0;sc=0;ord=[];$('#qzs').textContent='得分 0';newQ()});newQ();
+  function newQ(){
+    var k=pickQ();cur=k;done=false;
+    $('#qzn').textContent='第 '+(++qi)+' 题';$('#qzq').textContent=k.q;$('#qzf').textContent='';var o=$('#qzo');o.innerHTML='';
+    shuffle(k.opts).forEach(function(t){var b=document.createElement('button');b.textContent=t;b.addEventListener('click',function(){if(done)return;done=true;var ok=t===k.a;if(ok)sc++;b.classList.add(ok?'ok':'no');$$('button',o).forEach(function(x){if(x.textContent===k.a)x.classList.add('ok')});$('#qzs').textContent='得分 '+sc+' / '+qi;$('#qzf').textContent=ok?'✅ 正确！':'❌ 正确答案：'+k.a});o.appendChild(b)});
+  }
+  $$('.qcat').forEach(function(b){b.addEventListener('click',function(){
+    $$('.qcat').forEach(function(x){x.classList.toggle('on',x===b)});
+    qcat=b.dataset.qc||'all';eord=[];qi=0;sc=0;$('#qzs').textContent='得分 0';newQ();
+  })});
+  $('#qznext').addEventListener('click',newQ);$('#qzre').addEventListener('click',function(){qi=0;sc=0;ord=[];eord=[];$('#qzs').textContent='得分 0';newQ()});newQ();
   /* plan */
   var saved={};try{saved=JSON.parse(store('rv-plan')||'{}')}catch(e){}
   $$('#plan input').forEach(function(c){c.checked=!!saved[c.dataset.d];c.addEventListener('change',function(){saved[c.dataset.d]=c.checked;store('rv-plan',JSON.stringify(saved))})});
@@ -291,4 +329,136 @@ function playExplainer(box, restart){
     })();
   }
 }
+
+/* v7: Desktop '更多 ▾' dropdown */
+(function(){
+  var mb=$('#morebtn'), mm=$('#moremenu');
+  if(!mb||!mm)return;
+  mb.addEventListener('click',function(e){
+    e.stopPropagation();
+    var on=!mm.classList.contains('open');
+    mm.classList.toggle('open',on);
+    mb.setAttribute('aria-expanded',on?'true':'false');
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('.nav-more')){mm.classList.remove('open');mb.setAttribute('aria-expanded','false')}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){mm.classList.remove('open');mb.setAttribute('aria-expanded','false')}
+  });
+})();
+
+/* v7: Hash-navigation auto-opener for collapsible <details> (HC/BC/Dort/Full Chapter Text) */
+(function(){
+  function openTarget(hash){
+    if(!hash||hash.length<2)return;
+    var id=decodeURIComponent(hash.slice(1));
+    var el=document.getElementById(id);
+    if(!el)return;
+    var cur=el;
+    while(cur){
+      if(cur.tagName==='DETAILS')cur.open=true;
+      cur=cur.parentElement;
+    }
+    setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},40);
+  }
+  if(location.hash)openTarget(location.hash);
+  addEventListener('hashchange',function(){openTarget(location.hash)});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a||a.closest('.imap.blind')&&!a.classList.contains('rev'))return;
+    var h=a.getAttribute('href');
+    if(h&&h.length>1){openTarget(h)}
+  });
+})();
+
+/* v7: Interactive SVG Mind Map (#mindmap) */
+(function(){
+  var wrap=$('#mindmap'); if(!wrap)return;
+  function selSec(sid){
+    $$('.mm-sec',wrap).forEach(function(g){g.classList.toggle('on',g.dataset.sec===sid)});
+    $$('.mm-panel',wrap).forEach(function(p){p.classList.toggle('on',p.dataset.sec===sid)});
+    $$('.mm-edge,.mm-subedge',wrap).forEach(function(l){l.classList.toggle('hi',l.dataset.sec===sid)});
+  }
+  $$('.mm-sec',wrap).forEach(function(g){
+    g.addEventListener('click',function(){selSec(g.dataset.sec)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selSec(g.dataset.sec)}});
+  });
+})();
+
+/* v7: Glossary live filter (#glossq + .gf) */
+(function(){
+  var gq=$('#glossq'), grid=$('#glossgrid');
+  if(!grid)return;
+  var cat='all';
+  function apply(){
+    var q=(gq&&gq.value||'').trim().toLowerCase();
+    $$('.gterm',grid).forEach(function(el){
+      var okC=cat==='all'||el.dataset.gc===cat;
+      var okQ=!q||el.textContent.toLowerCase().indexOf(q)>=0;
+      el.classList.toggle('hid',!(okC&&okQ));
+    });
+  }
+  if(gq)gq.addEventListener('input',apply);
+  $$('.gf').forEach(function(b){b.addEventListener('click',function(){
+    $$('.gf').forEach(function(x){x.classList.toggle('on',x===b)});
+    cat=b.dataset.gc||'all';apply();
+  })});
+})();
+
+/* v7: Lightweight Client-Side Full-Site Search */
+(function(){
+  var btn=$('#searchbtn'), box=$('#searchbox'), sq=$('#sq'), sx=$('#sx'), sres=$('#sres'), smeta=$('#smeta');
+  if(!btn||!box||!sq)return;
+  var IDX=null, loading=false;
+  function escH(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function hi(txt,q){
+    var e=escH(txt); if(!q)return e;
+    var re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+    return e.replace(re,'<mark>$1</mark>');
+  }
+  function render(){
+    var q=sq.value.trim();
+    if(!q){smeta.textContent='输入关键词即时检索全站 14 页标题与正文';sres.innerHTML='';return}
+    if(!IDX){smeta.textContent='正在加载索引…';return}
+    var ql=q.toLowerCase(), hits=[];
+    for(var i=0;i<IDX.length;i++){
+      var it=IDX[i], score=0;
+      var h=(it.h||'').toLowerCase(), s=(it.s||'').toLowerCase(), t=(it.t||'').toLowerCase();
+      if(h.indexOf(ql)>=0)score+=10;
+      if(t.indexOf(ql)>=0)score+=4;
+      var pos=s.indexOf(ql);
+      if(pos>=0)score+=2;
+      if(score>0)hits.push({it:it,score:score,pos:pos});
+    }
+    hits.sort(function(a,b){return b.score-a.score});
+    smeta.textContent='找到 '+hits.length+' 条结果'+(hits.length>30?'（显示前 30 条）':'');
+    if(!hits.length){sres.innerHTML='<p class="s-empty">未找到与「'+escH(q)+'」匹配的内容，试试更短的关键词（如：羔羊、千禧年、老底嘉、海德堡）。</p>';return}
+    sres.innerHTML=hits.slice(0,30).map(function(x){
+      var it=x.it, href=it.p+(it.id?'#'+it.id:'');
+      var snip=it.s||'';
+      if(x.pos>40)snip='…'+snip.slice(x.pos-30,x.pos+110)+'…';
+      else if(snip.length>140)snip=snip.slice(0,140)+'…';
+      return '<a class="s-it" href="'+href+'"><span class="s-pg">'+escH(it.t)+'</span><b>'+hi(it.h,q)+'</b><p>'+hi(snip,q)+'</p></a>';
+    }).join('');
+  }
+  function openS(){
+    box.hidden=false; sq.focus(); sq.select();
+    if(!IDX&&!loading){
+      loading=true; smeta.textContent='正在加载全站索引…';
+      fetch('assets/data/search.json').then(function(r){return r.json()}).then(function(d){IDX=d;loading=false;render()}).catch(function(){loading=false;smeta.textContent='索引加载失败'});
+    }
+  }
+  function closeS(){box.hidden=true}
+  btn.addEventListener('click',openS);
+  if(sx)sx.addEventListener('click',closeS);
+  box.addEventListener('click',function(e){if(e.target===box)closeS()});
+  sq.addEventListener('input',render);
+  sres.addEventListener('click',function(e){if(e.target.closest('.s-it'))closeS()});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!box.hidden){closeS();return}
+    if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();openS()}
+  });
+})();
+
 })();

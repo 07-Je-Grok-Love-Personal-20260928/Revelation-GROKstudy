@@ -5,11 +5,11 @@
  "cci_paras": 118,
  "cci_live_ok": 118,
  "cci_local_ok": 118,
- "creed_ok": 5,
+ "creed_ok": 157,
  "ws_paras": 13,
  "ws_ok": 13,
  "fail": [],
- "prose_quotes": 552,
+ "prose_quotes": 645,
  "prose_unmatched": [
   [
    "bible.html",
@@ -29,7 +29,23 @@
   ],
   [
    "conflict.html",
+   "她其余的儿女，就是那守神诫命、为耶稣作见证的"
+  ],
+  [
+   "conflict.html",
+   "女人的后裔要伤蛇的头"
+  ],
+  [
+   "conflict.html",
+   "创世以来被杀之羔羊生命册"
+  ],
+  [
+   "conflict.html",
    "全能者啊，你的作为大哉！奇哉！万世之王啊，你的道途义哉！诚哉！"
+  ],
+  [
+   "conflict.html",
+   "恩典之约单一性"
   ],
   [
    "history.html",
@@ -68,12 +84,32 @@
    "一士别推，撒（手）非老"
   ],
   [
-   "memory.html",
-   "结构 + 旧约背景 + 记忆钩"
+   "seals.html",
+   "好像绿宝石的虹"
+  ],
+  [
+   "seals.html",
+   "犹大支派的狮子、大卫的根"
+  ],
+  [
+   "seals.html",
+   "在我们神众仆人的额上盖印"
+  ],
+  [
+   "seals.html",
+   "不可伤害地上的草和各样青物，唯独伤害额上没有神印记的人"
   ],
   [
    "structure.html",
    "我们这个时代之后才开始"
+  ],
+  [
+   "structure.html",
+   "我要作你们的神，你们要作我的子民，我要住在你们中间"
+  ],
+  [
+   "structure.html",
+   "皇帝神庙守护者"
   ],
   [
    "victory.html",
@@ -81,7 +117,15 @@
   ],
   [
    "victory.html",
+   "我未见城内有殿，因主神全能者和羔羊为城的殿。"
+  ],
+  [
+   "victory.html",
    "我造了一切新的"
+  ],
+  [
+   "victory.html",
+   "我是阿拉法，我是俄梅戛，是首先的，是末后的，是初，是终"
   ],
   [
    "videos.html",

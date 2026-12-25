@@ -38,7 +38,8 @@ def _tabs(names):
             f'<button type="button" class="mmap-tab{on}" role="tab" data-pane="{key}" '
             f'aria-selected="{sel}" title="{_esc(tip)}">{_esc(lab)}</button>'
         )
-    return '<div class="mmap-tabs" role="tablist" aria-label="记忆地图版本">' + "".join(btns) + "</div>"
+    blind = '<button type="button" class="mmap-blind" aria-pressed="false" title="隐藏图块标题，点按单个揭晓">🙈 默记</button><button type="button" class="mmap-revall" hidden title="显示全部图块标题">👁 全部显示</button>'
+    return '<div class="mmap-tabs" role="tablist" aria-label="记忆地图版本">' + "".join(btns) + blind + "</div>"
 
 def _stats(items):
     if not items:
@@ -353,16 +354,19 @@ def _sevens(page):
     refs_s = ["启6:1-2", "启6:3-4", "启6:5-6", "启6:7-8", "启6:9-11", "启6:12-17", "启8:1"]
     refs_t = ["启8:7", "启8:8-9", "启8:10-11", "启8:12", "启9:1-11", "启9:13-21", "启11:15"]
     refs_b = ["启16:2", "启16:3", "启16:4-7", "启16:8-9", "启16:10-11", "启16:12-16", "启16:17-21"]
-    href_s = {"structure": "#t3", "seals": "#s2", "conflict": "seals.html#s2"}.get(page, "#t3")
-    href_t = {"structure": "#t3", "seals": "#s3", "conflict": "seals.html#s3"}.get(page, "#t3")
-    href_b = {"structure": "#t3", "seals": "conflict.html#s5", "conflict": "#s5"}.get(page, "#t3")
+    s_chs = ["#ch6", "#ch6", "#ch6", "#ch6", "#ch6", "#ch6", "#ch8"]
+    t_chs = ["#ch8", "#ch8", "#ch8", "#ch8", "#ch9", "#ch9", "#ch11"]
+    b_chs = ["#ch16"] * 7
     tiles = []
     for i, lab in enumerate(seals, 1):
-        tiles.append(_t(f"印{i}", "📜", lab, f"第{i}印 · {lab}", C["金"], href_s, refs_s[i-1]))
+        h = f"#sev-{i}" if page == "structure" else (s_chs[i-1] if page == "seals" else "seals.html" + s_chs[i-1])
+        tiles.append(_t(f"印{i}", "📜", lab, f"第{i}印 · {lab}", C["金"], h, refs_s[i-1]))
     for i, lab in enumerate(trumps, 1):
-        tiles.append(_t(f"号{i}", "📯", lab, f"第{i}号 · {lab}", C["蓝"], href_t, refs_t[i-1]))
+        h = f"#sev-{i}" if page == "structure" else (t_chs[i-1] if page == "seals" else "seals.html" + t_chs[i-1])
+        tiles.append(_t(f"号{i}", "📯", lab, f"第{i}号 · {lab}", C["蓝"], h, refs_t[i-1]))
     for i, lab in enumerate(bowls, 1):
-        tiles.append(_t(f"碗{i}", "🏺", lab, f"第{i}碗 · {lab}", C["红"], href_b, refs_b[i-1]))
+        h = f"#sev-{i}" if page == "structure" else ("conflict.html" + b_chs[i-1] if page == "seals" else b_chs[i-1])
+        tiles.append(_t(f"碗{i}", "🏺", lab, f"第{i}碗 · {lab}", C["红"], h, refs_b[i-1]))
     parts = [("七印", "¼：灾难起头、教会受苦", C["金"], [f"印{i}" for i in range(1, 8)]),
              ("七号", "⅓：警告，呼召悔改", C["蓝"], [f"号{i}" for i in range(1, 8)]),
              ("七碗", "全部：最后的忿怒", C["红"], [f"碗{i}" for i in range(1, 8)])]
@@ -578,16 +582,12 @@ def map_creeds():
                   tiles, parts, story)
 
 def map_hc():
-    from mmap_data import HC_SHORT, HC_EMO, HC_PART, PART_COL, HC_STORY
+    from mmap_data import HC_SHORT, HC_EMO, HC_PART, PART_COL, HC_STORY, HC_REF
     tiles = []
     for n in range(1, 53):
         part = HC_PART[n]
-        href = "#r-hc1" if n == 1 else ("#r-hc52" if n == 52 else "#f1")
-        # r-hc52 id is r-hc52 from hcrecite(52)
-        ref = "启12:11" if n in (1, 32) else ("启19:11" if n == 52 else "")
-        if n == 52:
-            ref = "启19:11"
-        tiles.append(_t(n, HC_EMO[n], HC_SHORT[n], HC_SHORT[n], PART_COL[part], href, ref or "启1:5"))
+        href = f"#hc-ld{n}"
+        tiles.append(_t(n, HC_EMO[n], HC_SHORT[n], HC_SHORT[n], PART_COL[part], href, HC_REF[n]))
     parts = [
         ("总纲", "唯一的安慰", PART_COL["总纲"], [1]),
         ("困苦", "认识罪与愁苦", PART_COL["困苦"], [2, 3, 4]),
@@ -606,9 +606,8 @@ def map_hc():
                    ("heat", "关键词谱", "每主日一个完整关键词")])
 
 def map_bc():
-    from mmap_data import BC_SHORT, BC_EMO, BC_STORY, BC_COL
-    tiles = [_t(n, BC_EMO[n], BC_SHORT[n], BC_SHORT[n], BC_COL[n], "#f1",
-                "启20:12" if n == 37 else ("启4:11" if n in (1, 12, 13) else "启1:8"))
+    from mmap_data import BC_SHORT, BC_EMO, BC_STORY, BC_COL, BC_REF
+    tiles = [_t(n, BC_EMO[n], BC_SHORT[n], BC_SHORT[n], BC_COL[n], f"#bc-art{n}", BC_REF[n])
              for n in range(1, 38)]
     parts = [(n, f"第 {lo}–{hi} 条", C["蓝"], list(range(lo, hi + 1))) for n, lo, hi in [
         ("神与启示", 1, 7), ("三位一体", 8, 11), ("创造与堕落", 12, 15),
@@ -632,11 +631,11 @@ def map_bc():
 
 def map_dort():
     tiles = [
-        _t(1, "💎", "拣选", "第一项：神的拣选与遗弃", C["金"], "#f4", "启13:8"),
-        _t(2, "🩸", "救赎", "第二项：基督的死与人的救赎", C["红"], "#f4", "启5:9"),
-        _t(3, "💔", "败坏", "第三、四项：败坏、归正与恩典", C["橙"], "#f4", "启22:17"),
-        _t(4, "🛡️", "保守", "第五项：圣徒的坚守", C["绿"], "#f4", "启14:12"),
-        _t(5, "📜", "驳斥错谬", "每项附驳斥：守住恩典的界线", C["紫"], "#f3", "启16:7"),
+        _t(1, "💎", "拣选", "第一项：神的拣选与弃绝", C["金"], "#dort-h1", "启13:8"),
+        _t(2, "🩸", "救赎", "第二项：基督的死与人的救赎", C["红"], "#dort-h2", "启5:9"),
+        _t(3, "💔", "败坏", "第三、四项：败坏、归正与恩典", C["橙"], "#dort-h34", "启22:17"),
+        _t(4, "🛡️", "保守", "第五项：圣徒的坚守", C["绿"], "#dort-h5", "启14:12"),
+        _t(5, "📜", "驳斥错谬", "每项附驳斥：守住恩典的界线", C["紫"], "#dort-full", "启16:7"),
         _t(6, "⛪", "教会确据", "基督的新妇视之为无价之宝", C["蓝"], "#f4", "启21:2"),
     ]
     parts = [
@@ -709,13 +708,13 @@ def map_sources():
     tiles = [
         _t(1, "📘", "CCI 原文", "三项联合信条与三大信经逐字", C["蓝"], "#s1", "cci"),
         _t(2, "📖", "和合本修订版", "RCUV 2010 离线经文弹出", C["金"], "#s2", "启21:3"),
-        _t(3, "🗺️", "地图底图", "Natural Earth 与多源实时地图", C["青"], "#s3", ""),
+        _t(3, "🗺️", "地图底图", "Natural Earth 与多源实时地图", C["青"], "#s1-2", ""),
         _t(4, "🎬", "官方视频", "oEmbed 核实后才嵌入", C["橙"], "videos.html", ""),
         _t(5, "✅", "自动校验", "构建时核对 CCI 现场原文", C["绿"], "#s2", ""),
         _t(6, "🏷️", "v1", "2026-10-31 首次发布", C["紫"], "#s4", ""),
         _t(7, "🏷️", "v4", "三级目录与滚动优化", C["紫"], "#s4", ""),
         _t(8, "🏷️", "v5", "经文弹出与资料页底", C["紫"], "#s4", ""),
-        _t(9, "🏷️", "v6", "图标记忆地图与五种看法", C["金"], "#s4", ""),
+        _t(9, "🏷️", "v7", "全章经文、全文背诵与全站搜索", C["金"], "#s4", ""),
     ]
     # avoid wrapping 'cci' as a ref - don't put invalid refs. Use empty or real.
     tiles[0]["ref"] = "启22:18"
@@ -730,7 +729,7 @@ def map_sources():
         ("持续发布", "版本可回退", C["紫"], [6, 7, 8, 9, 3, 4]),
     ]
     return render("src", "图标记忆地图 · 来源与版本",
-                  [("3", "大信经"), ("3", "项信条"), ("1", "译本"), ("v6", "本版")],
+                  [("3", "大信经"), ("3", "项信条"), ("1", "译本"), ("v7", "本版")],
                   [("权威来源", C["蓝"]), ("可视化来源", C["青"]), ("版本记录", C["紫"])],
                   tiles, parts, story)
 

@@ -4,7 +4,7 @@ from modules import beat_hymn
 from common import md, esc, cq, cx, wq, verse_card, vtext, VER, DATE, CREEDS, HCQ, QUOTES
 from chap import SECS, ALLC, SEC_OF
 from churches import CH
-from pg1 import tbl, flow
+from pg1 import tbl, flow, Raw
 import geo
 import iconmap as MM
 I_BELONG="/books/i-belong/19"
@@ -51,7 +51,7 @@ def structure():
     b.append(f'<div class="callout key-c">{md("**关键证据**：天地的终结在 6:14（天就挪移，山岭海岛都被挪移离开本位）、16:20（海岛都逃避，众山也不见了）、20:11（天地都逃避，再无可见之处）出现了三次——如果全书是单一直线，宇宙就毁灭了三次。所以它们是**同一件事从不同角度的重复**。")}</div>')
     b.append('<h3 id="t2c">🪞 两大部分：表面的争战与幕后的争战</h3><div class="two"><div class="card glass"><h4>第1–11章：教会 vs 世界</h4><p>'+md("教会（灯台）受世界逼迫；神用印与号保护并警告。**看得见**的层面。")+'</p></div><div class="card glass"><h4>第12–22章：基督 vs 撒但</h4><p>'+md("揭开幕后：龙、两兽、巴比伦——世界背后的属灵势力，以及它们的结局（按出场的**相反次序**被消灭：巴比伦 18 → 兽与假先知 19 → 龙 20）。")+'</p></div></div>')
     b.append(MM.for_structure_sevens())
-    b.append('<h2 id="t3">三、七印 · 七号 · 七碗对照</h2>'+tbl(["#","📜 七印（4–7）","📯 七号（8–11）","🏺 七碗（15–16）"],SEVENS,"sev")+'<div class="chips">'+"".join(f'<span class="chip" style="--c:{c}"><span>{i}</span>{t}<small>{d}</small></span>' for i,t,d,c in [("📜","印","¼：灾难的起头、教会受苦","#f5b942"),("📯","号","⅓：警告，呼召悔改","#4fb3ff"),("🏺","碗","全部：最后的忿怒","#ff6b6b")])+'</div>')
+    b.append('<h2 id="t3">三、七印 · 七号 · 七碗对照</h2>'+tbl(["#","📜 七印（4–7）","📯 七号（8–11）","🏺 七碗（15–16）"],SEVENS,"sev",wide=True,row_ids=[f"sev-{i}" for i in range(1,8)])+'<div class="chips">'+"".join(f'<span class="chip" style="--c:{c}"><span>{i}</span>{t}<small>{d}</small></span>' for i,t,d,c in [("📜","印","¼：灾难的起头、教会受苦","#f5b942"),("📯","号","⅓：警告，呼召悔改","#4fb3ff"),("🏺","碗","全部：最后的忿怒","#ff6b6b")])+'</div>')
     b.append('<h3 id="t3b">🐸 号与碗 = 新的出埃及十灾</h3>'+tbl(["号/碗","对象","出埃及记的灾"],[("第1","地","第七灾：雹与火（出9）；第六灾：疮（出9）"),("第2","海","第一灾：水变血（出7）"),("第3","江河泉源","第一灾：水变血"),("第4","日月星","第九灾：黑暗（出10）"),("第5","无底坑/兽的国","第八灾：蝗虫；第九灾：黑暗"),("第6","幼发拉底河","青蛙（出8）；过红海/约旦河（河水干了）"),("第7","空中","雹、雷轰（出9）；西奈山震动（出19）")]))
     b.append(MM.for_structure_views())
     b.append('<h2 id="t4">四、四大解经学派</h2>'+tbl(["学派","核心主张","优点","问题"],[("⏮️ 过去派 Preterist","大部分预言在主后 70 年（耶路撒冷陷落）或罗马帝国时期已应验","重视原读者处境（「必要快成」）","使书对后世教会失去预言力；完全过去派甚至否认将来的再来（异端）"),("📜 历史派 Historicist","按时间顺序预言从使徒到再来的教会史（宗教改革者常把兽视为教皇）","承认书涉及整个教会史","各家对应的事件互不一致，不断随时代改写"),("⏭️ 未来派 Futurist","第4–22章大多是将来大灾难时期的事","重视再来和终局的真实","使书对原读者几乎无用；时代论的两个百姓之分"),("💡 理想派 Idealist","描述善恶争战的永恒原则，不指具体事件","适用于各时代","忽略真实的历史终点与具体的再来"),("✅ 折衷的理想派（改革宗常见）","**象征描述整个教会时代的属灵争战**，有一世纪的处境，也指向真实的终局","兼顾原读者、历代教会与终末","需要扎实的旧约背景与象征训练")]))
@@ -69,6 +69,18 @@ def structure():
     b.append(MM.for_structure_beats())
     b.append('<h2 id="t8">八、七福与九首天上颂歌</h2>'+beat_hymn())
     b.append('<h3 id="t8b">⚠️ 历史一瞥：教皇是敌基督吗？</h3><p>'+md("宗教改革时期的信条常把「敌基督」与罗马教皇的职分联系起来，例如威斯敏斯特信仰告白原版第25章第6节（1903 年美国长老会修订时删去此句）：")+'</p>'+wq('wcf',25,6)+'<p class="note">'+md("三项联合信条没有这样的条文。改革宗解经家（如 Hendriksen）通常把「兽」理解为历代逼迫教会的政权与假宗教，末了有极致的显现（{{帖后2:3-4}}），而不把某一个职位等同于启示录的兽。")+'</p>')
+    from chap_extra import GLOSSARY
+    cats = []
+    for _, _, cat, _ in GLOSSARY:
+        if cat not in cats: cats.append(cat)
+    gbtns = '<button type="button" class="gf on" data-gc="all">全部 ('+str(len(GLOSSARY))+')</button>' + "".join(
+        f'<button type="button" class="gf" data-gc="{esc(cat)}">{esc(cat)}</button>' for cat in cats
+    )
+    gcards = "".join(
+        f'<article class="gterm glass" data-gc="{esc(cat)}"><header><b>{esc(zh)}</b><small>{esc(en)}</small><span class="gtag">{esc(cat)}</span></header><p>{md(defn)}</p></article>'
+        for zh, en, cat, defn in GLOSSARY
+    )
+    b.append(f'<h2 id="t7">七、核心术语表（Glossary）</h2><p class="note">收录启示录与欧陆改革宗末世论/圣约神学常见专词，支持按分类或关键字即时筛选。</p><div class="gtools"><input id="glossq" type="search" placeholder="筛选术语（如：无千禧年、宗主条约、666）…" aria-label="筛选术语"><div class="gfilters" role="group" aria-label="术语分类">{gbtns}</div></div><div class="ggrid" id="glossgrid">{gcards}</div>')
     return "".join(b)
 # ───────────── 七教会页
 def church_cards():
@@ -82,6 +94,6 @@ def church_cards():
 def churches_intro():
     b=[MM.for_churches(),'<h2 id="cv">🕯️ 七教会总览</h2>']
     b.append('<h3 id="cv1">✉️ 七封书信的七重格式</h3>'+flow(["**收信人**：「写信给……教会的使者」","**基督的自称**：取自第1章的异象","**「我知道你的行为」**：称赞","**责备**：「然而有一件事我要责备你」","**劝勉/警告**：悔改、持守","**「圣灵向众教会所说的话，凡有耳的就应当听」**"],"**给得胜者的应许**：都在 21–22 章实现"))
-    b.append('<h3 id="cv2">📊 七教会对照表</h3>'+tbl(["教会","称赞","责备","应许（在新天新地实现）"],[(f'<a href="#c-{c["k"]}">{c["ic"]} {c["n"]}</a>',c["praise"],c["rebuke"],c["promise"]) for c in CH],"cmpch"))
+    b.append('<h3 id="cv2">📊 七教会对照表</h3>'+tbl(["教会","称赞","责备","应许（在新天新地实现）"],[(Raw(f'<a href="#c-{c["k"]}">{c["ic"]} {esc(c["n"])}</a>'),c["praise"],c["rebuke"],c["promise"]) for c in CH],"cmpch"))
     b.append('<div class="two"><div class="card glass"><h4>🔄 交错结构（A-B-C-B-A）</h4><p>'+md("**以弗所**（有危险：失去灯台） · **士每拿**（无责备） · **别迦摩、推雅推喇、撒狄**（混合：有好有坏） · **非拉铁非**（无责备） · **老底嘉**（几乎全是责备）。中间三封的问题最复杂——妥协。")+'</p></div><div class="card glass"><h4>🔁 应许的实现</h4><p>'+md("生命树（2:7 → 22:2）；第二次死（2:11 → 20:14）；新名（2:17 → 22:4）；晨星（2:28 → 22:16）；生命册（3:5 → 21:27）；新耶路撒冷（3:12 → 21:2）；宝座（3:21 → 22:3-5）。")+'</p></div></div>')
     return "".join(b)
