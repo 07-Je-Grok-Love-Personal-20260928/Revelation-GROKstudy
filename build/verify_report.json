@@ -1,24 +1,16 @@
 {
  "cx_paras": 14,
  "cx_ok": 14,
- "cci_blocks": 75,
- "cci_paras": 118,
- "cci_live_ok": 118,
- "cci_local_ok": 118,
+ "cci_blocks": 82,
+ "cci_paras": 135,
+ "cci_live_ok": 135,
+ "cci_local_ok": 135,
  "creed_ok": 157,
- "ws_paras": 13,
- "ws_ok": 13,
+ "ws_paras": 14,
+ "ws_ok": 14,
  "fail": [],
- "prose_quotes": 645,
+ "prose_quotes": 634,
  "prose_unmatched": [
-  [
-   "bible.html",
-   "必用铁杖辖管他们"
-  ],
-  [
-   "bible.html",
-   "我作你们的神，你们作我的子民"
-  ],
   [
    "churches.html",
    "我服事他八十六年……"
@@ -76,6 +68,14 @@
    "作柱子，不再出去"
   ],
   [
+   "index.html",
+   "必用铁杖辖管他们"
+  ],
+  [
+   "index.html",
+   "我作你们的神，你们作我的子民"
+  ],
+  [
    "memory.html",
    "以士别推，撒非老"
   ],
@@ -110,6 +110,26 @@
   [
    "structure.html",
    "皇帝神庙守护者"
+  ],
+  [
+   "topics.html",
+   "至死忠心的殉道者"
+  ],
+  [
+   "topics.html",
+   "那忠信的见证人"
+  ],
+  [
+   "topics.html",
+   "长宽高相等的正方体"
+  ],
+  [
+   "topics.html",
+   "我未见城内有殿，因主神全能者和羔羊为城的殿"
+  ],
+  [
+   "topics.html",
+   "属世乌托邦幻想"
   ],
   [
    "victory.html",

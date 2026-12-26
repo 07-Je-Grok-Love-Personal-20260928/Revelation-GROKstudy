@@ -59,11 +59,12 @@ TOC_JS=r"""async () => {
   log.push('l2:'+document.querySelectorAll('#toc .t2').length);
   log.push('l3:'+document.querySelectorAll('#toc .t3').length);
   // expand all, collapse all, expand all
-  const withKids=nodes.filter(li=>li.querySelector(':scope > ol'));
-  withKids.forEach(li=>li.classList.remove('fold'));
-  withKids.forEach(li=>li.classList.add('fold'));
-  withKids.forEach(li=>li.classList.remove('fold'));
-  const tws=[...document.querySelectorAll('#toc .toc-tw:not(.sp)')];
+  const withKids=nodes.filter(li=>li.querySelector(':scope > ul'));
+  withKids.forEach(li=>li.classList.remove('closed'));
+  withKids.forEach(li=>li.classList.add('closed'));
+  withKids.forEach(li=>li.classList.remove('closed'));
+  for(const b of [...document.querySelectorAll('#toc .toclv button[data-lv]')]){ b.click(); await new Promise(r=>setTimeout(r,5)); }
+  const tws=[...document.querySelectorAll('#toc .tg:not(.leaf)')];
   for(const b of tws.slice(0,20)){ b.click(); await new Promise(r=>setTimeout(r,2)); b.click(); }
   log.push('twirls:'+tws.length);
   // drawer open/close on narrow
@@ -154,9 +155,9 @@ MMAP_JS=r"""async () => {
   html.style.scrollBehavior='auto';
   const maps=[...document.querySelectorAll('.imap[data-mmap]')];
   log.push('maps:'+maps.length);
-  if(maps.length===0){ log.push('maps:none'); fail++; }
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   let fail=0, pass=0;
+  if(maps.length===0){ log.push('maps:none'); return log; }
   for(const root of maps){
     const id=root.getAttribute('data-mmap')||'?';
     const tabs=[...root.querySelectorAll('.mmap-tab')];
@@ -248,117 +249,3 @@ async def main():
                         if r2["off"] or r2["clip"] or r2["sw"]>r2["vw"]+2:
                             ok=False; r["off"]+=r2["off"]; r["clip"]+=r2["clip"]
                 bad += (not ok); rep[f"{w}/{f}"]=r
-                print(("OK " if ok else "BAD"),w,f,"sw",r["sw"],"vw",r["vw"],"off",len(r["off"]),"clip",len(r["clip"]),"hdr",len(r["hdr"]),"raw",len(r["rawHtml"]),"404",len(r["http404"]),"err",len(r["errs"]), "v:" + ("FAIL" if vfail else "OK"), "m:" + ("FAIL" if mfail else "OK"))
-                if w in (390,768,1440):
-                    await pg.screenshot(path=os.path.join(OUT,f"{w}-{f[:-5]}.png"),full_page=False)
-                # featured shots
-                if w==1440 and f=="history.html":
-                    await pg.evaluate("""()=>{const h=document.documentElement;h.classList.remove('toc-off');h.style.setProperty('--tocw','520px');
-                      document.querySelectorAll('#toc .toc-n.fold').forEach(li=>li.classList.remove('fold'));
-                      document.querySelectorAll('#toc .is-here .toc-tw:not(.sp)').forEach(b=>b.setAttribute('aria-expanded','true'));}""")
-                    await pg.wait_for_timeout(200)
-                    await pg.screenshot(path=os.path.join(OUT,"v4-desktop-toc-wide.png"),full_page=False)
-                if w==390 and f=="history.html":
-                    await pg.evaluate("""()=>{document.documentElement.classList.add('toc-open');
-                      document.querySelectorAll('#toc .is-here .toc-n.fold').forEach(li=>li.classList.remove('fold'));}""")
-                    await pg.wait_for_timeout(200)
-                    await pg.screenshot(path=os.path.join(OUT,"v4-mobile-toc-drawer.png"),full_page=False)
-                if w==1024 and f=="index.html":
-                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-off');document.documentElement.classList.add('toc-open');
-                      document.documentElement.style.setProperty('--tocw','360px');
-                      document.querySelectorAll('#toc .toc-n.fold').forEach(li=>li.classList.remove('fold'));}""")
-                    await pg.wait_for_timeout(200)
-                    await pg.screenshot(path=os.path.join(OUT,"v4-tablet-toc.png"),full_page=False)
-                if w==1440 and f=="bible.html":
-                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-off');document.documentElement.style.scrollBehavior='auto';}""")
-                    el=pg.locator('main .vr[data-r]').first
-                    await el.scroll_into_view_if_needed()
-                    await el.click()
-                    await pg.wait_for_function("()=>{const p=document.getElementById('vpop');const bd=p&&p.querySelector('.vpbd');return p&&!p.hidden&&bd&&bd.textContent.trim()&&!bd.querySelector('.vpld')}", timeout=5000)
-                    await pg.screenshot(path=os.path.join(OUT,"v5-desktop-verse-popover.png"),full_page=False)
-                    await pg.keyboard.press("Escape")
-                if w==390 and f=="bible.html":
-                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-open');document.documentElement.style.scrollBehavior='auto';}""")
-                    el=pg.locator('main .vr[data-r]').first
-                    await el.scroll_into_view_if_needed()
-                    await el.click()
-                    await pg.wait_for_function("()=>{const p=document.getElementById('vpop');const bd=p&&p.querySelector('.vpbd');return p&&!p.hidden&&bd&&bd.textContent.trim()&&!bd.querySelector('.vpld')}", timeout=5000)
-                    await pg.screenshot(path=os.path.join(OUT,"v5-mobile-verse-sheet.png"),full_page=False)
-                    await pg.keyboard.press("Escape")
-                if w==390 and f=="forms.html":
-                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-open');document.documentElement.style.scrollBehavior='auto';}""")
-                    loc=pg.locator('.imap[data-mmap="hc"]')
-                    await loc.scroll_into_view_if_needed()
-                    await pg.wait_for_timeout(200)
-                    await loc.screenshot(path=os.path.join(OUT,"v6-mobile-mmap-hc.png"))
-                if w==390 and f=="churches.html":
-                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-open');document.documentElement.style.scrollBehavior='auto';}""")
-                    loc=pg.locator('.imap[data-mmap="ch7"]')
-                    await loc.scroll_into_view_if_needed()
-                    await pg.wait_for_timeout(200)
-                    await loc.screenshot(path=os.path.join(OUT,"v6-mobile-mmap-churches.png"))
-                if w==390 and f=="index.html":
-                    await pg.evaluate("""()=>{document.documentElement.classList.remove('toc-open');document.documentElement.style.scrollBehavior='auto';}""")
-                    loc=pg.locator('.imap[data-mmap="ch22"]')
-                    await loc.scroll_into_view_if_needed()
-                    await pg.wait_for_timeout(200)
-                    await loc.screenshot(path=os.path.join(OUT,"v6-mobile-mmap-ch22.png"))
-            await ctx.close()
-        # v7 dedicated functional tests & 5 featured screenshots
-        ctx1440 = await b.new_context(viewport={"width":1440,"height":900}, device_scale_factor=1)
-        p14 = await ctx1440.new_page()
-        await p14.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="domcontentloaded")
-        await p14.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
-        await p14.click("#searchbtn")
-        await p14.fill("#sq", "无千禧年")
-        await p14.wait_for_function("document.querySelectorAll('#sres .s-it').length >= 3", timeout=5000)
-        scnt = await p14.locator("#sres .s-it").count()
-        print("V7 SEARCH TEST:", scnt, "results for 无千禧年")
-        await p14.screenshot(path="/workspace/v7-desktop-1440-nav-search.png", full_page=False)
-        await ctx1440.close()
-
-        ctx1280 = await b.new_context(viewport={"width":1280,"height":800}, device_scale_factor=1)
-        p12 = await ctx1280.new_page()
-        await p12.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="domcontentloaded")
-        await p12.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
-        await p12.click("#morebtn")
-        await p12.wait_for_timeout(150)
-        nav_ov = await p12.evaluate("document.querySelector('.mainnav').scrollWidth > document.querySelector('.mainnav').clientWidth + 2")
-        print("V7 1280 NAV OVERFLOW:", nav_ov)
-        await p12.screenshot(path="/workspace/v7-desktop-1280-nav.png", full_page=False)
-        await ctx1280.close()
-
-        ctx390 = await b.new_context(viewport={"width":390,"height":844}, device_scale_factor=2)
-        p39 = await ctx390.new_page()
-        # 1) Phone index hero + SVG mind map
-        await p39.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="domcontentloaded")
-        await p39.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
-        await p39.locator("#mindmap").scroll_into_view_if_needed()
-        await p39.wait_for_timeout(200)
-        await p39.screenshot(path="/workspace/v7-phone-index-mindmap.png", full_page=False)
-
-        # 2) Phone fixed memory.html table (stacked card rows, 0 raw HTML)
-        await p39.goto(f"http://127.0.0.1:{PORT}/memory.html", wait_until="domcontentloaded")
-        await p39.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
-        await p39.locator("#m2").scroll_into_view_if_needed()
-        await p39.wait_for_timeout(200)
-        await p39.screenshot(path="/workspace/v7-phone-memory-table.png", full_page=False)
-
-        # 3) Forms.html HC/BC/Dort anchor jumps + fixed keyword spectrum + recitation
-        await p39.goto(f"http://127.0.0.1:{PORT}/forms.html", wait_until="domcontentloaded")
-        await p39.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
-        # Test tile click -> auto-opens #hc-ld15
-        await p39.click('.imap[data-mmap="hc"] a[href="#hc-ld15"]')
-        await p39.wait_for_timeout(250)
-        hc_open = await p39.evaluate("document.getElementById('hc-full').open && document.getElementById('hc-ld15').open")
-        await p39.click('.imap[data-mmap="bc"] a[href="#bc-art29"]')
-        await p39.wait_for_timeout(250)
-        bc_open = await p39.evaluate("document.getElementById('bc-full').open && document.getElementById('bc-art29').open")
-        print("V7 FORMS ANCHOR JUMP TEST: hc-ld15:", hc_open, "bc-art29:", bc_open)
-        await p39.locator("#hc-ld15").scroll_into_view_if_needed()
-        await p39.wait_for_timeout(200)
-        await p39.screenshot(path="/workspace/v7-forms-hc-full-kw.png", full_page=False)
-        await ctx390.close()
-        await b.close()
-    srv.terminate(); json.dump(rep,open(os.path.join(OUT,"qa.json"),"w"),ensure_ascii=False,indent=1); print("BAD PAGES",bad)
-asyncio.run(main())

@@ -1,27 +1,28 @@
 {
-"refs": 1404,
-"unique_refs": 639,
+"refs": 1532,
+"unique_refs": 674,
 "pages": {
-"index.html": 58,
-"bible.html": 281,
+"index.html": 318,
 "history.html": 46,
 "structure.html": 140,
 "churches.html": 75,
 "seals.html": 157,
 "conflict.html": 104,
 "victory.html": 146,
+"topics.html": 126,
 "doctrine.html": 109,
 "creeds.html": 49,
 "forms.html": 123,
-"videos.html": 15,
 "memory.html": 99,
+"videos.html": 15,
+"guide.html": 23,
 "sources.html": 2
 },
-"needed": 945,
-"embedded": 945,
+"needed": 965,
+"embedded": 965,
 "missing": [],
 "omitted_in_rcuv": [],
 "chapters_with_headings": 124,
 "books": 44,
-"kb": 132
+"kb": 135
 }
